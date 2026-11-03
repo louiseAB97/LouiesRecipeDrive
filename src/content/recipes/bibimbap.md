@@ -5,7 +5,7 @@ price: null
 tags: []
 cookingtime: 90
 concept: false
-intro: "This is one of those recipes that contributed to setting up this blog. My ex fell in love with me over this meal and my past flatmates still beg me to make this whenever we reunite.  It is a lot of work, and pretty difficult to keep everything hot at plating time, but well worth the effort. Authentic bibimbap clay pots would probably make this easier. However if you want to impress some friends, give it a try! Some steps can be made ahead " 
+intro: "This is one of those recipes that contributed to setting up this blog. Men have fallen in love with me over this dish, and my past flatmates still beg me to make this whenever we reunite.  Unfortunatelyt it is a lot of work, and pretty difficult to keep everything hot at plating time, but I hope its worth the effort. Authentic bibimbap clay pots would certainly make this easier. Nevertheless, if you want to impress some friends, give it a try! Some steps can be made ahead." 
 ingredients:
   - 1 thick big carrot
   - 1 small turnip, optional or sub more carrot
