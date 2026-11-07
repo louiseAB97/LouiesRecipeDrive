@@ -4,7 +4,7 @@ persons: 7
 price: "If you have to buy all the ingredients, about 13 euros (do buy everything at Lidl). If you make the dish more often it gets much cheaper, because you'll already have the sprouts, nuts and sun-dried tomatoes at home"
 tags: []
 cookingtime: null
-concept: false
+concept: true
 intro: null
 ingredients:
   - Wholewheat penne
@@ -12,7 +12,7 @@ ingredients:
   - "1 to 2 tubs of mini mozzarella balls"
   - Pesto
   - Salad mix with rocket
-  - Frozen Brussels sprouts
+  - Brussels sprouts
   - Cherry tomatoes
   - "Mixed nuts or pecans"
 notes: null

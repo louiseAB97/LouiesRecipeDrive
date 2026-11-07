@@ -4,7 +4,7 @@ persons: 2
 price: null
 tags: []
 cookingtime: null
-concept: false
+concept: true
 intro: null
 ingredients:
   - "1 steak or entrecôte"

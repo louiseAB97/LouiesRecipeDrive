@@ -4,7 +4,7 @@ persons: null
 price: null
 tags: []
 cookingtime: null
-concept: false
+concept: true
 intro: null
 ingredients:
   - "700–800 grams fresh spinach"
