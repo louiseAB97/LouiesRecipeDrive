@@ -7,10 +7,16 @@ cookingtime: null
 concept: false
 intro: null
 ingredients:
-  - "1 Hokkaido pumpkin (not butternut squash!)"
-  - "1 large red onion"
-  - Dried marjoram (or Italian herb mix)
-  - Chicken stock. BLENDER!
+  - 1 Hokkaido pumpkin (no butternut squash!)
+  - 1 large red onion
+  - 50 ml extra virgin olive oil
+  - 1 small potato, optional
+  - dried marjoram (or Italian herb mix)
+  - chicken stock
+  - immersion blender
+  - ciabatta
+  - 2 garlic cloves
+  - chili flakes
 notes: null
 ---
 

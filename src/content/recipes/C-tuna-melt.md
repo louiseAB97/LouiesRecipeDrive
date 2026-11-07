@@ -7,7 +7,7 @@ cookingtime: null
 concept: false
 intro: null
 ingredients:
-  - Tin of tuna in water
+  - 1 Tin tuna, in water
   - Red onion
   - Bell pepper
   - Parsley

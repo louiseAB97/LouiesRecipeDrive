@@ -3,7 +3,7 @@ title: My shakshuka
 persons: 2
 price: null
 tags: []
-cookingtime: null
+cookingtime: 20
 concept: false
 intro: "Regardless of not having any kind of Middle Eastern roots, I somehow came to perfect my own version of shakshuka over the years. It also turned out to be somewhat of a hungover Saturday lunch tradition. Anyways this is how I like my shakshuka. Hope you like it too!" 
 ingredients:

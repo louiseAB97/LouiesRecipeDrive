@@ -1,9 +1,9 @@
 ---
-title: Pasta with padrón peppers
+title: Pasta with padron peppers
 persons: 4
 price: null
 tags: []
-cookingtime: null
+cookingtime: 90
 concept: false
 intro: "One of my favourite summer pasta, no need to say more" 
 ingredients:

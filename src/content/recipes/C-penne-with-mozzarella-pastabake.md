@@ -4,7 +4,7 @@ persons: 6
 price: null
 tags: []
 cookingtime: null
-concept: false
+concept: true
 intro: null
 ingredients:
   - Penne/rigatoni

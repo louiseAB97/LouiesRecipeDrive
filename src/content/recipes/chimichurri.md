@@ -5,22 +5,21 @@ price: null
 tags: []
 cookingtime: null
 concept: false
-intro: null
+intro: "Chimmichurri. What can I say. I will say what I always say: MOTHER OF SAUCES. Classically served over bbq grilled steak, chimmichurri tastes great with everything. Trust me, I've combined leftover chimmi with everything ranging from mayonnaise (pro-tip!) to shrimp and bulgur, humous, sweet potatoes and even salad dressings. Make yourself an obnoxious batch and dont be scared of the amount of oil. Chimmichurri oil is holy :)" 
 ingredients:
-  - "1 large bunch of coriander from the Turkish shop"
-  - Ugly leaves and most of the stalks removed. Half a bunch of parsley, same
-  - "1 tbsp dried oregano"
-  - "1 red onion or shallot, very finely diced"
-  - "1 clove of garlic, pressed or crushed with sea salt under the flat of a chef's knife"
-  - "1 tablespoon red wine vinegar"
-  - Juice of half a lime
-  - "1 red chilli, chopped"
-  - Extra virgin olive oil, enough to cover everything
+  - 1 large bunch coriander
+  - 0.5 bunch parsley
+  - 1 tbsp dried oregano
+  - 1 small red onion or shallot, very finely diced
+  - 1 clove garlic
+  - 1 tablespoon red wine vinegar
+  - juice of half a lime
+  - 1 red chilli, chopped
+  - 250-400ml virgin olive oil, enough to cover everything
   - Salt to taste
 notes: null
 ---
 
-Mix everything together and check whether the acidity is right. Not serving it straight away? Then taste again just before serving to check it's still sharp enough.
+Very finely dice the onion and chili. Chop the parsley and coriander very finely, getting rid of the thickest stalks if you can. Peel the garlic and crush it with the flat part of a kitchen knive over some course salt.  Mix everything together with the herbs oil and acids. Taste and adjust acidity and salt and pepper. 
 
-Be creative. Everything tastes good with chimichurri.  
-Tried with: prawns, tofu, sweet potato, bulgur, tomatoes, sandwiches with hummus and chimichurri; it even works as a salad dressing.
+In case youre not serving it straight away, taste again just before serving to check it's still sharp enough, might need some more vinegar!

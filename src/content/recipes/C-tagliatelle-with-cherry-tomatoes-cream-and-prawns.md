@@ -1,10 +1,10 @@
 ---
-title: "Tagliatelle with cherry tomatoes, cream and prawns"
+title: Tagliatelle with cherry tomatoes, cream and prawns
 persons: 8
-price: "8–16 euros depending on what you already have at home. (A bag of prawns costs 8 euros at Lidl, but luckily it's enough for two rounds)"
+price:
 tags: []
-cookingtime: null
-concept: false
+cookingtime: 20
+concept: true
 intro: null
 ingredients:
   - Dried tagliatelle/pappardelle

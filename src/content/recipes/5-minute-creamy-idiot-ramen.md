@@ -5,7 +5,7 @@ price: null
 tags: [vegan]
 cookingtime: 5
 concept: false
-intro: "I made this dish on an uninspired heartbroken evening. I wanted to make something quick, light and nourishing that wouldn't involve multiple pans and steps but nevertheless soothe some kind of an undefined craving. I chose ingredients that were already in my fridge, such as spinach and mushrooms. Timehacks such as precooked noodles and cooking the tofu in the soup made this dish possible in just 5 minutes. In my personal opinion this ramen-inspired dish tastes better than most ramen spots in town, and it happens to be vegan too. This dish might just become your new favourite single girl dinner!" 
+intro: "I came up with this dish on an uninspired heartbroken evening. I wanted to make something quick, light and nourishing that wouldn't involve too many steps or pans, but still soothe some kind of a craving. I chose ingredients that were already in my fridge like spinach and mushrooms. Timehacks such as precooked noodles and cooking the tofu in the soup made this dish possible in just 5 minutes. In my  opinion this ramen-inspired dish tastes better than most ramen spots in town, and it happens to be vegan too. This dish might just become your new favourite single girl dinner!" 
 ingredients:
   - 1 pack of precooked (ramen) noodles * 
   - 1 cube cm of fresh ginger, finely diced

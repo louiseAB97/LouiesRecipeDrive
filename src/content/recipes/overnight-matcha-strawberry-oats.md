@@ -1,13 +1,13 @@
 ---
 title: Overnight matcha strawberry oats
-persons: null
+persons: 1
 price: null
 tags: []
-cookingtime: null
+cookingtime: 3
 concept: false
-intro: "This breakfast is inspired by those overpriced strawberry matchas being sold all around me... There is something decadent about the combination. The protein powder is optional but works well here!" 
+intro: "This breakfast is inspired by those overpriced strawberry matchas being sold all around me... There is something decadent about the combination. The protein powder is optional but works well here! I like to prepare these the night before but you can definately prepare multiple servings, they last 3 days in the fridge" 
 ingredients:
-  - course oats
+  - 50 g course oats
   - 1-2 tbsp chia seeds
   - 1 tbsp pumpkin seeds or lineseed
   - 1 small tbsp instant matcha latte powder **

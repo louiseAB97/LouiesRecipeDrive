@@ -4,7 +4,7 @@ persons: null
 price: null
 tags: []
 cookingtime: null
-concept: false
+concept: true
 intro: null
 ingredients:
   - Chickpea flour

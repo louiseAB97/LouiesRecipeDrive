@@ -4,7 +4,7 @@ persons: 4
 price: "If you already have parmesan and wine at home, about 3 euros. Otherwise about 10 euros"
 tags: []
 cookingtime: null
-concept: false
+concept: true
 intro: null
 ingredients:
   - Penne

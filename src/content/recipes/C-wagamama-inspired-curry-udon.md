@@ -1,10 +1,10 @@
 ---
-title: Curry udon (Wagamama copycat)
+title: Wagamama inspired curry udon
 persons: 2
 price: null
 tags: []
 cookingtime: null
-concept: false
+concept: true
 intro: null
 ingredients:
   - "1 carrot, peeled"

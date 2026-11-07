@@ -3,7 +3,7 @@ title: Pearl couscous bowls with hummus
 persons: 2
 price: null
 tags: []
-cookingtime: 60
+cookingtime: 45
 concept: false
 intro: null
 ingredients:

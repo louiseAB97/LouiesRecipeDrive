@@ -4,7 +4,7 @@ persons: 5
 price: null
 tags: []
 cookingtime: null
-concept: false
+concept: true
 intro: null
 ingredients:
   - Dried brown lentils

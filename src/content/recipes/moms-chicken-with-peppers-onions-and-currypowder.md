@@ -3,7 +3,7 @@ title: Moms chicken with peppers, onions, and currypowder
 persons: 4
 price: null
 tags: []
-cookingtime: null
+cookingtime: 120
 concept: false
 intro: "My mom is a lazy cook, thats why she swears by oven recipes. This is one of the recipes that used to be a staple on Sundays. It is pretty simple and the secret is time. Combine time, salt, onions and fats (from the olive oil and chicken) and appreciate what time can do to a meal. Old fashioned cooking" 
 ingredients:
@@ -26,4 +26,4 @@ Arrange the peppers and onions in a large baking tray together with the chicken 
 
 Bake in the oven at 220 degrees for at least 30 minutes. Remove the tinfoil and return to the oven for another 30-40 minutes. What makes this dish taste like home is to really allow it to cook for a long time. The chicken will get super tender if you stay patient. Once uncovered turn the legs a every now and then, and each time baste the vegetables well with the juices from the chicken. Lower the heat if places start to burn. We want lots of nice caramelisation, however! 
 
-When the chicken is almost done, cook some rice according to the instructions on the package. Or skip this step if using potatoes.
+When the chicken is almost done, cook some rice according to the package instruction. Skip this step if using potatoes.
