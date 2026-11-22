@@ -4,10 +4,10 @@ persons: 2
 price: null
 tags: []
 cookingtime: null
-concept: True
+concept: true
 intro: null
 ingredients:
-  - 1 pack gnocchi / chicchi di patate"
+  - 1 pack gnocchi / chicchi di patate
   - 1 small head of radicchio
   - 150 grams gorgonzola
   - 3 tbps milk or cream
