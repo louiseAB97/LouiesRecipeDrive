@@ -1,5 +1,5 @@
 ---
-titel: Pasta met padrónpepers
+titel: Pasta met padronpepers
 personen: 4
 prijs: null
 tags: []

@@ -1,5 +1,5 @@
 ---
-titel: Romige gnocchi met tomaat, garnalen en pesto
+titel: Romige garnalen gnocchi met tomaat en pesto
 personen: 2
 prijs: null
 tags: []
@@ -24,7 +24,7 @@ Zet water op voor de gnocchi. Juist bij gnocchi is het super belangrijk om goed 
 
 Pel de knoflook en snijd in plakjes van 1,5 mm. Verhit olijfolie in een koekenpan en bak de knoflook tot hij lichtgoud is. Haal je garnalen uit de vriezer en bak ze een minuutje mee in de knoflookolie. Schep de garnalen met een spatel uit de pan in een kom; we willen niet dat ze te gaar worden en krimpen.
 
-Doe in dezelfde pan de tomaten uit blik en plet ze met de achterkant van een schuimspaan. Kook de tomatensaus 5-10 minuten. We willen een klein beetje karamelisatie.  
+Doe in dezelfde pan de tomaten uit blik en plet ze met de achterkant van een spatel. Kook de tomatensaus 5-10 minuten. We willen een klein beetje karamelisatie.  
 Als de tomatensaus begint te karameliseren, voeg je de garnalen, pesto en mascarpone toe. Meng voorzichtig maar overdrijf niet; het is juist mooi als de pesto en mascarpone niet helemaal zijn opgenomen. Proef, breng op smaak met zout en peper en zet het vuur uit.
 
 Doe de gnocchi in het kokende water en kook ze 2-3 minuten vanaf het moment dat het water weer kookt met de gnocchi erin. Haal daarna voorzichtig 1 gnocchi eruit en proef of hij gaar is. Is hij nog te zacht, kook dan nog een minuut; zelf tel ik die 60 seconden vanaf dat moment hardop in mijn hoofd.

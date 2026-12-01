@@ -13,6 +13,8 @@ import Intro from "../components/Intro.astro";
 import Bereiding from "../components/Bereiding.astro";
 import AffiliateSlot from "../components/AffiliateSlot.astro";
 import Suggesties from "../components/Suggesties.astro";
+import { genummerdeFotosPerRecept } from "../utils/fotos";
+import { isFotoMarkering, plaatsStapFotos } from "../utils/stapfotos";
 
 interface Props {
   recept: CollectionEntry<"recepten">;
@@ -23,7 +25,17 @@ interface Props {
 const { recept, alleRecepten, fotos } = Astro.props;
 const { titel, personen, prijs, tijd, tags, intro, ingredienten, toelichting } =
   recept.data;
-const lijst = fotos.get(recept.id) ?? [];
+const genummerd = genummerdeFotosPerRecept().get(recept.id) ?? [];
+const lijst = genummerd.map((f) => f.meta);
+
+const bereiding = await plaatsStapFotos(
+  await Astro.slots.render("default"),
+  genummerd,
+  titel,
+);
+const galerijFotos = genummerd
+  .filter((f) => !bereiding.gebruikt.has(f.nummer))
+  .map((f) => f.meta);
 
 const stripMarkdown = (s: string) =>
   s
@@ -49,7 +61,7 @@ for (const foto of lijst) {
 const stappen = (recept.body ?? "")
   .split(/\n\s*\n/)
   .map((s) => s.replace(/\s+/g, " ").trim())
-  .filter(Boolean);
+  .filter((s) => s && !isFotoMarkering(s));
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -81,7 +93,7 @@ const jsonLd = {
   ogAfbeelding={beeldUrls[0]}
   jsonLd={jsonLd}
 >
-  <article class:list={["recept-grid", { "zonder-fotos": lijst.length === 0 }]}>
+  <article class:list={["recept-grid", { "zonder-fotos": galerijFotos.length === 0 }]}>
     <div class="vlak-kruimelpad"><Kruimelpad eersteTag={tags[0]} /></div>
     <h1 class="vlak-titel">{titel}</h1>
     <div class="vlak-meta">
@@ -90,9 +102,9 @@ const jsonLd = {
     <div class="vlak-tags"><Tags tags={tags} /></div>
     {intro && <div class="vlak-intro"><Intro tekst={intro} /></div>}
     {
-      lijst.length > 0 && (
+      galerijFotos.length > 0 && (
         <div class="vlak-fotos">
-          <Galerij fotos={lijst} titel={titel} />
+          <Galerij fotos={galerijFotos} titel={titel} />
         </div>
       )
     }
@@ -101,7 +113,7 @@ const jsonLd = {
       {toelichting && <Toelichting tekst={toelichting} />}
     </div>
     <div class="vlak-bereiding">
-      <Bereiding><slot /></Bereiding>
+      <Bereiding><Fragment set:html={bereiding.html} /></Bereiding>
     </div>
     <div class="vlak-affiliate"><AffiliateSlot /></div>
   </article>

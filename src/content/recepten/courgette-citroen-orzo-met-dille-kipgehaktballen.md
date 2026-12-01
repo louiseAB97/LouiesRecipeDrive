@@ -40,6 +40,8 @@ Laat zachtjes koken. We hanteren hier een soort risotto methode, houd de pan dus
 
 Snijd ondertussen de courgette. Het is een beetje lastig uitleggen dus kijk ook naar de fotos. Wat ik altijd doe is de courgette in de lengte door drie. Dan zet ik een zo een stukje op zn kant en snij ik rondom de middelste vierkante cm repen eraf. Die repen leg ik vervolgens plat en snijd ik in dunne linten als het ware, zoals op de foto.  Het is een beetje gedoe met snijden maar ik vind deze structuur wel echt iets toevoegen aan het gerecht.  Daarnaast heeft het als je goede messen hebt ook wel iets therapeutisch.
 
+[foto 2]
+
 Proef als je klaar bent met snijden of de orzo al (bijna) gaar is, en of er genoeg bouillon in zit. Het mag vrij zout zijn want er gaat nog courgette bij. Gooi de courgette, citroenzeste en een flinke hand basilicumblaadjes erbij, roer door en doe de deksel er weer op. De courgette moet nog zo een 3 minuutjes meegaren, maar een beetje bite is wel lekker. 
 
 Serveer met extra basilicum en partjes citroen, optioneel nog wat chili flakes en/of olijfolie

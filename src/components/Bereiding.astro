@@ -49,4 +49,36 @@
   .stappen :global(ul) {
     list-style-position: inside;
   }
+
+  /* Foto via [foto N] in de bereiding: zo breed als de staptekst (zonder
+     nummer), rechts uitgelijnd en visueel onderdeel van de stap erboven. */
+  .stappen :global(.stap-foto) {
+    display: flex;
+    justify-content: flex-end;
+    margin: 0;
+    padding: 0 0 var(--ruimte-m) 3rem;
+    border-bottom: var(--regel-haarlijn);
+  }
+
+  .stappen :global(:has(+ .stap-foto)) {
+    border-bottom: none;
+    padding-bottom: var(--ruimte-s);
+  }
+
+  .stappen :global(.stap-foto img) {
+    width: 75%;
+    height: auto;
+  }
+
+  @media (max-width: 30rem) {
+    .stappen :global(.stap-foto img) {
+      width: 100%;
+    }
+  }
+
+  @media print {
+    .stappen :global(.stap-foto) {
+      display: none;
+    }
+  }
 </style>

@@ -14,3 +14,11 @@ overzicht.json
 
 # macOS
 .DS_Store
+
+# Originele en tussenversies van foto's (alleen lokaal)
+fotos/origineel/*
+fotos/werk/*
+!fotos/**/.gitkeep
+
+# Geheimen (OpenAI API-key)
+.env
