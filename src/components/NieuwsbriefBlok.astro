@@ -5,27 +5,27 @@ interface Props {
 const { compact = false } = Astro.props;
 ---
 
-<aside class:list={["nieuwsbrief", { compact }]} aria-label="Newsletter">
-  {!compact && <h2>Stay in the loop</h2>}
-  {compact && <h3>Newsletter</h3>}
+<aside class:list={["nieuwsbrief", { compact }]} aria-label="Nieuwsbrief">
+  {!compact && <h2>Blijf op de hoogte</h2>}
+  {compact && <h3>Nieuwsbrief</h3>}
   <p class="muted">
-    New recipes and kitchen tips in your inbox. No spam, just good food.
+    Nieuwe recepten en keukentips in je inbox. Geen spam, alleen lekkers.
   </p>
   <form class="nieuwsbrief-form" action="#" method="post">
     <label class="visueel-verborgen" for={compact ? "mail-footer" : "mail-main"}
-      >Email address</label
+      >E-mailadres</label
     >
     <input
       id={compact ? "mail-footer" : "mail-main"}
       type="email"
       name="email"
-      placeholder="you@example.com"
+      placeholder="jij@voorbeeld.nl"
       autocomplete="email"
       required
     />
-    <button type="submit">Subscribe</button>
+    <button type="submit">Aanmelden</button>
   </form>
-  <p class="mono kleine-print muted">Coming soon — the sign-up isn't connected yet.</p>
+  <p class="mono kleine-print muted">Binnenkort actief — de koppeling volgt.</p>
 </aside>
 
 <style>

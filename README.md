@@ -1,9 +1,8 @@
 # Louie's Recipe Drive
 
 Een snelle, statische receptensite gebouwd met [Astro](https://astro.build).
-De recepten staan als losse Engelstalige Markdown-bestanden in
-`src/content/recipes/` — dat is de enige bron van waarheid. Er is geen
-database en geen server. De site zelf is ook Engelstalig.
+De recepten staan als losse Markdown-bestanden in `src/content/recepten/` —
+dat is de enige bron van waarheid. Er is geen database en geen server.
 
 ## Benodigd
 
@@ -28,36 +27,80 @@ database en geen server. De site zelf is ook Engelstalig.
 | `npm run preview` | Bekijkt de gebouwde versie lokaal.                             |
 | `npm run status`  | Toont wat er per recept nog ontbreekt en schrijft `overzicht.json`. |
 
+## Lokaal testen
+
+1. **Opstarten:** open een terminal in deze map en run:
+
+   ```sh
+   npm run dev
+   ```
+
+   Open daarna <http://localhost:4321> in je browser. Laat de terminal open:
+   zolang die draait, staat de site aan.
+
+2. **Herladen:** niet nodig. De server houdt je bestanden in de gaten; sla
+   een recept of foto op en ververs de pagina in je browser (Cmd+R).
+
+3. **Iets klopt niet?** Kijk in de terminal waar `npm run dev` draait. Bij een
+   fout in een recept staat daar welk bestand en welke regel. Zolang de fout
+   er staat, toont de site de laatste versie die wél werkte.
+
+4. **Stoppen:** klik in de terminal en druk op **Ctrl+C**.
+
+5. **"Another astro dev server is already running"?** Er draait nog een oude
+   server (of Astro denkt dat). Stop hem, of vervang hem meteen:
+
+   ```sh
+   npx astro dev stop      # oude server stoppen
+   npm run dev -- --force  # of: oude negeren en opnieuw starten
+   ```
+
+   Gebruik `npx astro …` en niet `astro …`: Astro is alleen binnen dit
+   project geïnstalleerd.
+
+6. **Alles in één keer controleren:** `npm run build` bouwt de hele site en
+   stopt bij de eerste fout. Handig vóór een commit of push.
+
+### Veelvoorkomende fouten in de frontmatter
+
+| Foutmelding                                   | Oplossing                                                        |
+| --------------------------------------------- | ---------------------------------------------------------------- |
+| `Expected type "number", received "string"`   | `personen` en `tijd` moeten één getal zijn: `personen: 3`, `tijd: 35`. Geen `2-3` of `5 min`. |
+| `Tabs are not allowed as indentation`         | Spring in met twee spaties, niet met een tab.                    |
+| `Implicit keys need to be on a single line`   | Spatie na de dubbele punt: `toelichting: \|`.                    |
+| `Unexpected scalar` / iets met `*`            | Begin regels in `toelichting` met `\*` (backslash vóór de ster). |
+| `Tags: kleine letters en koppeltekens`        | Tags alleen in kleine letters, bijv. `tags: [vegan, snel]`.      |
+
 ## Werkwijze
 
 ### Recept aanpassen of toevoegen
 
-Elk recept is één bestand: `src/content/recipes/<slug>.md`. De bestandsnaam
-(kleine letters, koppeltekens) wordt de URL: `/recipes/<slug>`. Bewerk de
+Elk recept is één bestand: `src/content/recepten/<slug>.md`. De bestandsnaam
+(kleine letters, koppeltekens) wordt de URL: `/recepten/<slug>`. Bewerk de
 frontmatter bovenin en de bereiding eronder (gewone Markdown).
 
 ```yaml
 ---
-title: Penne with cream and rocket
-persons: 4             # aantal personen, of null
-price: "About 3 euros" # vrij veld, of null
-tags: [pasta, quick]   # kleine letters, koppeltekens, uniek
-cookingtime: 20        # bereidingstijd in minuten (alleen het getal), of null
+titel: Penne met room en rucola
+personen: 4            # aantal personen, of null
+prijs: "Circa 3 euro"  # vrij veld, of null
+tags: [pasta, snel]    # kleine letters, koppeltekens, uniek
+tijd: 20               # bereidingstijd in minuten (alleen het getal), of null
 concept: false         # true = niet publiceren
 intro: null            # persoonlijke noot; Markdown toegestaan
-ingredients:
+ingredienten:
   - Penne
-  - Tofu*              # * verwijst naar de notes
-notes: null            # tekst onder de ingrediënten; begint met "\* "
+  - Tofu*              # * verwijst naar de toelichting
+toelichting: null      # tekst onder de ingrediënten; begint met "\* "
 ---
 
-The method as Markdown.
+De bereiding als Markdown.
 ```
 
 - **intro** — een persoonlijke noot boven de bereiding. Gebruik `intro: |`
   en laat de regels eronder met twee spaties inspringen beginnen; lege
   regels maken nieuwe alinea's.
-- **notes** — uitleg bij een ingrediënt met `*`. Gebruik `notes: |` en begin
+- **toelichting** — uitleg bij een ingrediënt met `*`. Gebruik `toelichting: |` en begin
   elke regel met `\* ` (de backslash zorgt dat de ster letterlijk zichtbaar
   blijft en dat YAML niet struikelt).
 - **concept: true** — het recept wordt niet gebouwd en nergens getoond.
@@ -65,10 +108,10 @@ The method as Markdown.
 
 ### Foto's toevoegen
 
-Zet foto's in `src/assets/recipes/`. De bestandsnaam bepaalt alles:
+Zet foto's in `src/assets/recepten/`. De bestandsnaam bepaalt alles:
 
-- `penne-with-cream-and-rocket.jpg` → hoofdfoto
-- `penne-with-cream-and-rocket-2.jpg`, `-3.jpg`, … → extra foto's
+- `penne-met-room-en-rucola.jpg` → hoofdfoto
+- `penne-met-room-en-rucola-2.jpg`, `-3.jpg`, … → extra foto's
 
 Toegestane formaten: `jpg`, `jpeg`, `png`, `webp`, `avif`. De site vindt,
 verkleint en optimaliseert ze automatisch — er hoeft niets in de frontmatter.
@@ -80,7 +123,7 @@ Geen foto's is ook prima: de pagina bouwt dan zonder afbeelding.
 npm run status
 ```
 
-Toont per recept wat ontbreekt (foto, persons, tags), hoeveel foto's er
+Toont per recept wat ontbreekt (foto, personen, tags), hoeveel foto's er
 zijn, en waarschuwt bij een `*` zonder toelichting of andersom. Schrijft
 ook `overzicht.json` (automatisch gegenereerd, niet aanpassen).
 
@@ -98,13 +141,13 @@ ook `overzicht.json` (automatisch gegenereerd, niet aanpassen).
 
 ```text
 scripts/status.py         statusscript   → npm run status
-src/content/recipes/      de recepten (Markdown, bron van waarheid)
-src/assets/recipes/       receptfoto's (naamgeving: <slug>.jpg, <slug>-2.jpg)
+src/content/recepten/     de recepten (Markdown, bron van waarheid)
+src/assets/recepten/      receptfoto's (naamgeving: <slug>.jpg, <slug>-2.jpg)
 src/styles/               design tokens + basisstijl (kleuren, fonts, maten)
 src/layouts/              Basis.astro (alles) en Recept.astro (receptpagina)
 src/components/           bouwblokken (galerij, ingredienten, kaart, slots, ...)
-src/pages/                routes: /, /recipes, /recipes/<slug>, /tags,
-                          /tag/<naam>, /search, /about, /privacy, 404
+src/pages/                routes: /, /recepten, /recepten/<slug>, /tags,
+                          /tag/<naam>, /zoeken, /over, /privacy, 404
 overzicht.json            gegenereerd door `npm run status` (niet bewerken)
 ```
 

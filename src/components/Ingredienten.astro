@@ -8,7 +8,7 @@ const { ingredienten, personen } = Astro.props;
 
 <section class="benodigdheden" aria-labelledby="kop-benodigdheden">
   <h2 id="kop-benodigdheden" class="mono">
-    Ingredients{personen ? ` · ${personen} ${personen === 1 ? "person" : "persons"}` : ""}
+    Benodigdheden{personen ? ` · ${personen} ${personen === 1 ? "persoon" : "personen"}` : ""}
   </h2>
   <ul role="list">
     {ingredienten.map((ing) => <li>{ing}</li>)}
