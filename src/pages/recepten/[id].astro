@@ -5,16 +5,33 @@ import { fotosPerRecept } from "../../utils/fotos";
 
 export async function getStaticPaths() {
   const recepten = await getCollection("recepten", ({ data }) => !data.concept);
+  const recipes = await getCollection("recipes", ({ data }) => !data.concept);
+  const enPerNl = new Map(
+    recipes.filter((r) => r.data.nl).map((r) => [r.data.nl!, r.id]),
+  );
   return recepten.map((recept) => ({
     params: { id: recept.id },
-    props: { recept, alleRecepten: recepten },
+    props: {
+      recept,
+      alleRecepten: recepten,
+      enId: enPerNl.get(recept.id),
+    },
   }));
 }
 
-const { recept, alleRecepten } = Astro.props;
+const { recept, alleRecepten, enId } = Astro.props;
 const { Content } = await render(recept);
+const wissel = {
+  nl: `/recepten/${recept.id}`,
+  en: enId ? `/en/recipes/${enId}` : "/en/recipes",
+};
 ---
 
-<Recept recept={recept} alleRecepten={alleRecepten} fotos={fotosPerRecept()}>
+<Recept
+  recept={recept}
+  alleRecepten={alleRecepten}
+  fotos={fotosPerRecept()}
+  wissel={wissel}
+>
   <Content />
 </Recept>

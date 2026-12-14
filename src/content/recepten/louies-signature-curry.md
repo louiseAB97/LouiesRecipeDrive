@@ -16,7 +16,7 @@ ingredienten:
   - 1 stengel citroengras
   - 1 aubergine **
   - 1 zoete aardappel
-  - 0,5 kippenbouillonblokje, optioneel
+  - 1/2 kippenbouillonblokje, optioneel
   - vissaus
   - suiker
   - 500 g stevige tofu
@@ -35,7 +35,7 @@ Snijd de aubergine in hapklare stukken. Ik snijd hem eerst in de lengte doormidd
 
 Knijp de tofu uit en laat uitlekken. Snijd in blokjes en dep opnieuw droog. Verhit ondertussen een koekenpan met antiaanbaklaag. Bak de tofu in de helft van de olie en breng op smaak met zout en peper. Houd je niet zo van naturel tofu, dan kun je na het lager zetten van het vuur wat sojasaus en honing toevoegen; zo wordt hij wat meer teriyaki-achtig.
 
-Kook de rijst volgens de verpakking. (Schil en) snijd de zoete aardappel in kwartcirkels van ongeveer 0,5 cm dik. Snijd de rode ui in dunne partjes en hak de gember.
+Kook de rijst volgens de verpakking. (Schil en) snijd de zoete aardappel in kwartcirkels van ongeveer 1/2 cm dik. Snijd de rode ui in dunne partjes en hak de gember.
 
 Verhit olie in een wok. Bak de ui en gember kort, zet het vuur lager, voeg 3-4 eetlepels currypasta toe en bak een minuutje mee. Voeg de zoete aardappel toe, en de aubergine als je die rauw gebruikt, en meng. Voeg het grootste deel van de kokosmelk toe (houd een beetje apart voor later). Omdat de groenten in de kokosmelk garen, voeg je ongeveer evenveel water toe, zodat er genoeg vocht in de pan zit. Voeg dan de limoenblaadjes (vriezer) en een gekneusde stengel citroengras toe.
 

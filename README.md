@@ -113,9 +113,12 @@ Zet foto's in `src/assets/recepten/`. De bestandsnaam bepaalt alles:
 - `penne-met-room-en-rucola.jpg` → hoofdfoto
 - `penne-met-room-en-rucola-2.jpg`, `-3.jpg`, … → extra foto's
 
-Toegestane formaten: `jpg`, `jpeg`, `png`, `webp`, `avif`. De site vindt,
-verkleint en optimaliseert ze automatisch — er hoeft niets in de frontmatter.
-Geen foto's is ook prima: de pagina bouwt dan zonder afbeelding.
+Toegestane formaten: `jpg`, `jpeg`, `png`, `webp`, `avif`. Bewerk foto's naar
+wens in de browser, download het resultaat en plaats het onder de Nederlandse
+receptslug in `src/assets/recepten/`. Ook voor Engelse recepten worden deze
+foto's gebruikt via het `nl`-veld. De site vindt, verkleint en optimaliseert
+ze automatisch — er hoeft niets in de frontmatter. Geen foto's is ook prima:
+de pagina bouwt dan zonder afbeelding.
 
 **Foto tussen de stappen:** zet in de bereiding een losse regel `[foto 2]`
 (met een lege regel ervoor en erna) op de plek waar foto 2 moet komen. De foto
@@ -129,55 +132,6 @@ Snijd de courgette in dunne linten.
 [foto 2]
 
 Proef of de orzo gaar is.
-```
-
-### Nieuw recept + foto klaarzetten (skill)
-
-In Devin: plak je foto in de chat en typ bijvoorbeeld
-
-```text
-/recept-klaarzetten mijn-shakshuka marmer
-```
-
-De skill maakt `src/content/recepten/mijn-shakshuka.md` aan (op
-`concept: true`; ingrediënten en bereiding vul je zelf in), bewaart het
-origineel, verbetert de foto en snijdt hem bij naar 3:4 met het gerecht in het
-midden. Elke foto krijgt een vaste, subtiele verbetering (witbalans,
-belichting, helderheid, scherpte; zonder AI, instelbaar onder `verbeteren` in
-`config.yml`). Alleen met `hout` of `marmer` gaat de foto daarna naar OpenAI
-voor een nieuwe achtergrond; met `geen` wordt er geen AI gebruikt.
-
-Eenmalig nodig voor `hout`/`marmer`: kopieer `.env.example` naar `.env` en vul
-je `OPENAI_API_KEY` in. De prompts per achtergrondstijl, de verhouding en de
-paden staan in `config.yml`.
-
-Elke foto heeft drie versies:
-
-| Map                    | Wat                                            | In git? |
-| ---------------------- | ---------------------------------------------- | ------- |
-| `fotos/origineel/`     | onbewerkte foto, wordt nooit aangepast         | nee     |
-| `fotos/werk/`          | verbeterd (en eventueel nieuwe achtergrond)    | nee     |
-| `src/assets/recepten/` | bijgesneden; dit gebruikt de site              | ja      |
-
-Zelf bijsnijden of terugdraaien kan ook zonder skill:
-
-```sh
-npm run foto -- bijsnijden mijn-shakshuka --links 15 --rechts 6   # % per kant
-npm run foto -- bijsnijden mijn-shakshuka --midden 50 45          # gerecht op 50%/45% centreren
-npm run foto -- herstel mijn-shakshuka                            # bijsnijden ongedaan maken
-npm run foto -- herstel mijn-shakshuka --zonder-achtergrond       # terug naar het origineel
-npm run foto -- info mijn-shakshuka                               # versies en afmetingen
-```
-
-Bijsnijden gaat altijd uit van de werkversie, dus je kunt onbeperkt opnieuw
-proberen. Gebruik `--nummer 2` voor een extra foto (`<slug>-2.png`). Heb je
-een foto die nog niet via de skill is gegaan, sla hem dan eerst op als
-origineel en maak een werkversie:
-
-```sh
-npm run foto -- plak mijn-shakshuka --van ~/Downloads/foto.jpg
-npm run foto -- achtergrond mijn-shakshuka               # alleen vaste verbetering (stijl geen)
-npm run foto -- achtergrond mijn-shakshuka --stijl hout   # plus nieuwe achtergrond via OpenAI
 ```
 
 ### Status bekijken
@@ -204,10 +158,8 @@ ook `overzicht.json` (automatisch gegenereerd, niet aanpassen).
 
 ```text
 scripts/status.py         statusscript   → npm run status
-scripts/foto_klaarzetten.py  foto's klaarzetten → npm run foto -- <commando>
-.devin/skills/            Devin-skill /recept-klaarzetten
-config.yml                instellingen voor foto_klaarzetten (paden, verhouding, prompts)
-fotos/                    originelen en werkversies van foto's (alleen lokaal)
+scripts/check_recepten.py controle op receptconventies en NL/EN-overeenkomst
+fotos/                    eerder bewaarde originelen/werkversies (alleen lokaal)
 tests/                    pytest-tests → uv run pytest
 src/content/recepten/     de recepten (Markdown, bron van waarheid)
 src/assets/recepten/      receptfoto's (naamgeving: <slug>.jpg, <slug>-2.jpg)

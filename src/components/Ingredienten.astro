@@ -1,14 +1,17 @@
 ---
+import { personenTekst, type Taal } from "../utils/teksten";
+
 interface Props {
   ingredienten: string[];
   personen: number | null;
+  taal?: Taal;
 }
-const { ingredienten, personen } = Astro.props;
+const { ingredienten, personen, taal = "nl" } = Astro.props;
 ---
 
 <section class="benodigdheden" aria-labelledby="kop-benodigdheden">
   <h2 id="kop-benodigdheden" class="mono">
-    Benodigdheden{personen ? ` · ${personen} ${personen === 1 ? "persoon" : "personen"}` : ""}
+    {taal === "en" ? "Ingredients" : "Benodigdheden"}{personen ? ` · ${personenTekst(taal, personen)}` : ""}
   </h2>
   <ul role="list">
     {ingredienten.map((ing) => <li>{ing}</li>)}

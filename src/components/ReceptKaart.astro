@@ -1,24 +1,25 @@
 ---
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
-import type { CollectionEntry } from "astro:content";
+import { receptPad, type ReceptEntry, type Taal } from "../utils/teksten";
 
 interface Props {
-  recept: CollectionEntry<"recepten">;
+  recept: ReceptEntry;
   foto?: ImageMetadata;
+  taal?: Taal;
 }
 
-const { recept, foto } = Astro.props;
+const { recept, foto, taal = "nl" } = Astro.props;
 const { titel, personen, prijs } = recept.data;
 const meta = [
-  personen ? `${personen} pers.` : null,
+  personen ? (taal === "en" ? `serves ${personen}` : `${personen} pers.`) : null,
   prijs ? `± ${prijs}` : null,
 ]
   .filter(Boolean)
   .join(" · ");
 ---
 
-<a class="kaart" href={`/recepten/${recept.id}`}>
+<a class="kaart" href={receptPad(taal, recept.id)}>
   {
     foto ? (
       <Image

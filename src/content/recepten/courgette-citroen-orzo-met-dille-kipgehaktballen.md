@@ -19,7 +19,7 @@ ingredienten:
   - 2-3 eetlepels (panko) broodkruim
   - 1 flinke eetlepel gerdoogde dille **
   - 1 tl paprika poeder
-  - 0,5 tl knoflookpoeder
+  - 1/2 tl knoflookpoeder
   - zout en peper
   - basilicum
 toelichting: |

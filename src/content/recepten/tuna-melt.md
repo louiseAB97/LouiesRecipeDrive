@@ -4,7 +4,7 @@ personen: null
 prijs: null
 tags: []
 tijd: null
-concept: false
+concept: true
 intro: null
 ingredienten:
   - 1 blikje tonijn, op water

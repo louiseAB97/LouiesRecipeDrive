@@ -2,22 +2,49 @@
 import "../styles/tokens.css";
 import "../styles/basis.css";
 import NieuwsbriefBlok from "../components/NieuwsbriefBlok.astro";
+import TaalWissel from "../components/TaalWissel.astro";
+import { route, type Taal } from "../utils/teksten";
 
 interface Props {
   titel: string;
   beschrijving?: string;
   ogAfbeelding?: string;
   jsonLd?: Record<string, unknown>;
+  taal?: Taal;
+  /** URL's van deze pagina in beide talen, voor de taalwissel en hreflang. */
+  wissel?: { nl: string; en: string };
 }
 
-const { titel, beschrijving, ogAfbeelding, jsonLd } = Astro.props;
+const {
+  titel,
+  beschrijving,
+  ogAfbeelding,
+  jsonLd,
+  taal = "nl",
+  wissel = { nl: route("nl", "home"), en: route("en", "home") },
+} = Astro.props;
 const sitetitel = "Louie's Recipe Drive";
 const volleTitel = titel === sitetitel ? titel : `${titel} · ${sitetitel}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+
+const navigatie: [string, string][] =
+  taal === "en"
+    ? [
+        ["Recipes", route("en", "recepten")],
+        ["Tags", route("en", "tags")],
+        ["Search", route("en", "zoeken")],
+        ["About", route("en", "over")],
+      ]
+    : [
+        ["Recepten", route("nl", "recepten")],
+        ["Tags", route("nl", "tags")],
+        ["Zoeken", route("nl", "zoeken")],
+        ["Over", route("nl", "over")],
+      ];
 ---
 
 <!doctype html>
-<html lang="nl">
+<html lang={taal}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -25,6 +52,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     {beschrijving && <meta name="description" content={beschrijving} />}
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" hreflang="nl" href={new URL(wissel.nl, Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL(wissel.en, Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(wissel.nl, Astro.site)} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={sitetitel} />
     <meta property="og:title" content={volleTitel} />
@@ -40,12 +70,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <header class="site-header">
-      <a class="wordmark" href="/">Louie's Recipe Drive</a>
-      <nav aria-label="Hoofdnavigatie">
-        <a href="/recepten">Recepten</a>
-        <a href="/tags">Tags</a>
-        <a href="/zoeken">Zoeken</a>
-        <a href="/over">Over</a>
+      <a class="wordmark" href={route(taal, "home")}>Louie's Recipe Drive</a>
+      <nav aria-label={taal === "en" ? "Main navigation" : "Hoofdnavigatie"}>
+        {navigatie.map(([label, href]) => <a href={href}>{label}</a>)}
+        <TaalWissel taal={taal} nl={wissel.nl} en={wissel.en} />
       </nav>
     </header>
 
@@ -57,14 +85,16 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <div class="footer-tekst">
         <p class="wordmark">Louie's Recipe Drive</p>
         <p class="muted">
-          Recepten door de jaren heen — verzameld, getest en opgeschreven door Louie.
+          {taal === "en"
+            ? "Recipes through the years — collected, tested and written down by Louie."
+            : "Recepten door de jaren heen — verzameld, getest en opgeschreven door Louie."}
         </p>
         <nav aria-label="Footer" class="footer-links">
-          <a href="/privacy">Privacy</a>
-          <a href="/over">Over</a>
+          <a href={route(taal, "privacy")}>Privacy</a>
+          <a href={route(taal, "over")}>{taal === "en" ? "About" : "Over"}</a>
         </nav>
       </div>
-      <NieuwsbriefBlok compact />
+      <NieuwsbriefBlok compact taal={taal} />
     </footer>
   </body>
 </html>

@@ -1,36 +1,37 @@
 ---
-titel: Doperwten asperge gnocchi met citroenzest
+titel: Doperwten Asperge Gnocchi met Citroen
 personen: 2
 prijs: null
-tags: [vegan]
-tijd: 5
+tags: [gnocchi]
+tijd: 35
 concept: false
-intro: "Dit gerecht bedacht ik op een ongeïnspireerde avond met liefdesverdriet. Ik wilde iets snels, lichts en voedzaams maken waar niet te veel stappen of pannen bij kwamen kijken, maar dat toch een soort trek zou stillen. Ik koos ingrediënten die ik al in mijn koelkast had, zoals spinazie en champignons. Tijdhacks zoals voorgekookte noedels en de tofu in de soep garen maakten dit gerecht mogelijk in slechts 5 minuten. Naar mijn mening smaakt deze op ramen geïnspireerde kom beter dan bij de meeste ramenzaken in de stad, en hij is toevallig ook nog vegan. Dit gerecht wordt misschien wel je nieuwe favoriete single girl dinner!"
+intro: "Dit recept komt orspronkelijk van Mob Kitchen en hebben wij nagemaakt zonder exacte ingedrienten of stappenlijst en overtijd getweaked. Ik vind het altijd moeilijk om te zeggen welk gnocchi recept mijn favoriet is aangezien ik echt een mega sucker ben voor gnocchi. Ondanks dat dit niet echt een traditioneel recpet is het mega lekker fris door de citroenzeste en creme fraiche en afgelopen tijd misschien stiekem wel het recept dat ik het vaakst heb gemaakt"
 ingredienten:
-  - 1 pak voorgekookte (ramen)noedels *
-  - 1 kubieke cm verse gember, fijngehakt
-  - 1 el (groene) currypasta **
-  - 1 tl olie
-  - 100 ml kokosmelk
-  - 2 kastanjechampignons, in plakjes
-  - 200 g stevige tofu, in blokjes
-  - een half bouillonblokje naar keuze (groente/rund/kip)
-  - 250 ml water
-  - 2 limoenblaadjes (optioneel)
-  - handje spinazie
-  - verse koriander
-  - 1 bosui
-  - (kashmiri) chilivlokken
-toelichting: |
-  \* Vacuümverpakt, of diepvriesnoedels naar keuze als je die in je vriezer hebt, zolang ze maar voorgekookt zijn zodat ze maximaal 1 minuut hoeven te koken. Diepvriesnoedels zijn eigenlijk de lekkerste noedels vind ik, maar ze zijn iets lastiger te krijgen.
-
-  \*\* Ik raad je echt aan om een goede, authentieke currypasta bij de toko te halen. Die worden verkocht als emmertjes met een grote vacuümzak currypasta erin. Blijft eeuwig goed in de koelkast. Ik gebruikte groene currypasta, maar gele werkt ook; laat in dat geval het kerriepoeder weg.
+  - 250 gram gnocchi
+  - 2 eetlepels zonnebloemolie
+  - 1 eetlepel olijfolie
+  - 300 gram dikke groene asperges
+  - 200 gram creme fraiche
+  - 150-200 gram doperwten
+  - volle hand basilicum blaadjes
+  - 1 biologische citroen
+  - 50 gram geraspte parmezaanse kaas
+toelichting: null
 ---
+Zet een medium pan op met licht gezouten waten voor de asperges. 
+Snij ondertussen de harde uiteindes ervan af en snij de asperges in stukken van 3-4 cm lengte. Kook 2-3 minuten tot beetgaar (we willen zeker wat bite behouden) en giet daarna af en spoel met koud water. 
 
-Begin met water koken in een waterkoker. Snijd ondertussen de tofu in blokjes en snijd de gember en champignons. Snijd in een apart hoekje van de snijplank een bosui en pluk de korianderblaadjes.
+Rasp ondertussen flink wat parmezaanse kaas en pluk de basicumblaadjes. 
 
-Verhit olie in een steelpan en voeg de gember en champignons toe. Bak een minuutje op middelhoog vuur en voeg de currypasta en het bouillonblokje toe. Bak nog 20 seconden en voeg de kokosmelk, het hete water, het kerriepoeder en eventueel de limoenblaadjes toe.
+Zet een grote pan op met flink zout water (zo zout als de zee) op voor de gnocchi. Zet zodra het water hard kookt een koekenpan met goede anti aanbak op mediumhoog vuur klaar, en voeg de de gnocchi toe aan het water voor 90 seconden.  
 
-Zodra het mengsel kookt, voeg je de tofublokjes en de spinazie toe. Leg daarbovenop je noedels en kook 1 minuut. Zorg dat je niet veel langer kookt, anders worden de noedels slap.
+Verhit de olieen in de koekenpan en schep de gnocchi met een schuimspaan uit het water, laat goed uitdruppelen en verplaats naar de koekenpan. . Je zou ze eventueel eerst kunnen laten uitlekken op een theedoek die niet pluist zodat ze nog krokanter worden, maar dat is niet nodig. Bak de gnocchi gedurende een minuut of 5-10 totdat ze mooi goudbruin zijn. 
 
-Proef, breng op smaak met zout en giet in je mooiste kom. Garneer met bosui, koriander en kashmiri chilipoeder.
+Pak ondertussen een maatbeker waar een staafmixer inpast en doe hier de bevroren erwten in met een beetje water en 1/3e van de creme fraiche. Pureer met een staafmixer tot de consistentie van pannekoekenbeslag. De klontjes zullen niet helemaal weggaan maar dat is niet erg. 
+
+Als de gnocchi goudbruin, voeg dan het doperwten mengsel bij de gnocchi en bak mee totdat er kookbellen ontstaan. Laat dan nog 1 minuutje doorkoken en voeg dan de basilicum en parmezaanse kaas toe. 
+
+Voeg de asperges terug, rasp de citroen erdoorheen en snij hem vervolgens doormidden zodat je ook wat sap erdoorheen kunt mengen. 
+
+Voeg tot de rest van de creme fraiche toe en roer dit er heel losjes doorheen.
+Serveer met extra citroen, parmezaan en zwarte peper

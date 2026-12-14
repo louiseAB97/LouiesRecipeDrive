@@ -1,0 +1,30 @@
+---
+import { getCollection } from "astro:content";
+import Basis from "../../../layouts/Basis.astro";
+import OverzichtPagina from "../../../components/OverzichtPagina.astro";
+import { fotosPerRecept } from "../../../utils/fotos";
+
+const recipes = await getCollection("recipes", ({ data }) => !data.concept);
+const tags = [...new Set(recipes.flatMap((r) => r.data.tags))].sort();
+
+const perSlug = fotosPerRecept();
+const fotos = new Map(
+  recipes.map((r) => [r.id, perSlug.get(r.data.nl ?? r.id) ?? []]),
+);
+---
+
+<Basis
+  titel="Recipes"
+  beschrijving="All recipes from Louie's Recipe Drive — collected, tested and written down by Louie."
+  taal="en"
+  wissel={{ nl: "/recepten", en: "/en/recipes" }}
+>
+  <OverzichtPagina
+    recepten={recipes}
+    fotos={fotos}
+    tags={tags}
+    kop="Recipes"
+    ondertitel="All recipes through the years — collected, tested and written down by Louie."
+    taal="en"
+  />
+</Basis>

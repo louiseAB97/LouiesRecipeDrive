@@ -1,0 +1,25 @@
+---
+import { getCollection } from "astro:content";
+import Basis from "../../layouts/Basis.astro";
+import ReceptenVerkenner from "../../components/ReceptenVerkenner.astro";
+import { fotosPerRecept } from "../../utils/fotos";
+
+const recipes = await getCollection("recipes", ({ data }) => !data.concept);
+const tags = [...new Set(recipes.flatMap((r) => r.data.tags))].sort();
+
+const perSlug = fotosPerRecept();
+const fotos = new Map(
+  recipes.map((r) => [r.id, perSlug.get(r.data.nl ?? r.id) ?? []]),
+);
+---
+
+<Basis
+  titel="Search"
+  beschrijving="Search all recipes of Louie's Recipe Drive."
+  taal="en"
+  wissel={{ nl: "/zoeken", en: "/en/search" }}
+>
+  <h1>Search</h1>
+  <p class="muted">Search by title, ingredient or tag.</p>
+  <ReceptenVerkenner recepten={recipes} fotos={fotos} tags={tags} taal="en" />
+</Basis>

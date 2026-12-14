@@ -1,8 +1,11 @@
 ---
+import { tagPad, type Taal } from "../utils/teksten";
+
 interface Props {
   tags: string[];
+  taal?: Taal;
 }
-const { tags } = Astro.props;
+const { tags, taal = "nl" } = Astro.props;
 ---
 
 {
@@ -10,7 +13,7 @@ const { tags } = Astro.props;
     <ul class="tags" role="list">
       {tags.map((tag) => (
         <li>
-          <a href={`/tag/${tag}`}>#{tag}</a>
+          <a href={tagPad(taal, tag)}>#{tag}</a>
         </li>
       ))}
     </ul>

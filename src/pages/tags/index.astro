@@ -12,7 +12,11 @@ for (const recept of recepten) {
 const tags = [...teller.keys()].sort();
 ---
 
-<Basis titel="Tags" beschrijving="Blader door alle tags van Louie's Recipe Drive.">
+<Basis
+  titel="Tags"
+  beschrijving="Blader door alle tags van Louie's Recipe Drive."
+  wissel={{ nl: "/tags", en: "/en/tags" }}
+>
   <h1>Tags</h1>
   {
     tags.length === 0 ? (

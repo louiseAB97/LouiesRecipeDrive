@@ -1,0 +1,35 @@
+---
+import { getCollection, render } from "astro:content";
+import Recept from "../../../layouts/Recept.astro";
+import { fotosPerRecept } from "../../../utils/fotos";
+
+export async function getStaticPaths() {
+  const recipes = await getCollection("recipes", ({ data }) => !data.concept);
+  return recipes.map((recipe) => ({
+    params: { id: recipe.id },
+    props: { recipe, alleRecipes: recipes },
+  }));
+}
+
+const { recipe, alleRecipes } = Astro.props;
+const { Content } = await render(recipe);
+
+const perSlug = fotosPerRecept();
+const fotos = new Map(
+  alleRecipes.map((r) => [r.id, perSlug.get(r.data.nl ?? r.id) ?? []]),
+);
+const wissel = {
+  nl: recipe.data.nl ? `/recepten/${recipe.data.nl}` : "/",
+  en: `/en/recipes/${recipe.id}`,
+};
+---
+
+<Recept
+  recept={recipe}
+  alleRecepten={alleRecipes}
+  fotos={fotos}
+  taal="en"
+  wissel={wissel}
+>
+  <Content />
+</Recept>

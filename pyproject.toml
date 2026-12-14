@@ -1,15 +1,15 @@
 [project]
 name = "louies-recipe-drive"
 version = "0.1.0"
-description = "Statische receptensite: statusoverzicht en het klaarzetten van recepten en foto's."
+description = "Statische receptensite met een statusoverzicht en receptcontroles."
 requires-python = ">=3.13"
 dependencies = [
-    "pillow==13.0.0",
     "pyyaml==6.0.3",
 ]
 
 [dependency-groups]
 dev = [
+    "pre-commit>=4.7.0",
     "pytest==9.2.0",
     "pytest-cov==7.1.0",
     "ruff==0.17.6",
@@ -18,7 +18,7 @@ dev = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["scripts"]
-addopts = "--cov=foto_klaarzetten --cov-report=term-missing"
+addopts = "--cov=check_recepten --cov-report=term-missing"
 
 [tool.ruff]
 line-length = 100
@@ -27,7 +27,7 @@ line-length = 100
 select = ["E", "F", "I", "UP", "D"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["foto_klaarzetten"]
+known-first-party = ["check_recepten"]
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"

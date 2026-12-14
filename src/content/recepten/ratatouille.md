@@ -14,7 +14,7 @@ ingredienten:
   - 1 middelgrote rode ui
   - 4 tenen knoflook
   - 250 g kastanjechampignons
-  - 0,5 kippenbouillonblokje
+  - 1/2 kippenbouillonblokje
   - gedroogde tijm
   - verse peterselie
   - 5 eetlepels olijfolie (helft neutraal, helft extra vierge)

@@ -1,32 +1,40 @@
 ---
-import type { CollectionEntry } from "astro:content";
 import type { ImageMetadata } from "astro";
 import { kiesSuggesties } from "../utils/suggesties";
+import { route, type ReceptEntry, type Taal } from "../utils/teksten";
 import ReceptKaart from "./ReceptKaart.astro";
 
 interface Props {
-  huidig: CollectionEntry<"recepten">;
-  alle: CollectionEntry<"recepten">[];
+  huidig: ReceptEntry;
+  alle: ReceptEntry[];
   fotos: Map<string, ImageMetadata[]>;
+  taal?: Taal;
 }
 
-const { huidig, alle, fotos } = Astro.props;
-const suggesties = kiesSuggesties(huidig, alle);
+const { huidig, alle, fotos, taal = "nl" } = Astro.props;
+const suggesties = kiesSuggesties(
+  huidig,
+  alle,
+  3,
+  taal === "en" ? "recipes" : "recepten",
+);
 ---
 
 {
   suggesties.length > 0 && (
     <section class="suggesties" aria-labelledby="kop-suggesties">
       <div class="suggesties-kop">
-        <h2 id="kop-suggesties">Misschien vind je dit ook lekker</h2>
-        <a href="/recepten" class="mono">
-          Alle recepten →
+        <h2 id="kop-suggesties">
+          {taal === "en" ? "You might also like" : "Misschien vind je dit ook lekker"}
+        </h2>
+        <a href={route(taal, "recepten")} class="mono">
+          {taal === "en" ? "All recipes →" : "Alle recepten →"}
         </a>
       </div>
       <ul class="suggesties-raster" role="list">
         {suggesties.map((recept) => (
           <li>
-            <ReceptKaart recept={recept} foto={fotos.get(recept.id)?.[0]} />
+            <ReceptKaart recept={recept} foto={fotos.get(recept.id)?.[0]} taal={taal} />
           </li>
         ))}
       </ul>

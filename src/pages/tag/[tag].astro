@@ -6,19 +6,32 @@ import { fotosPerRecept } from "../../utils/fotos";
 
 export async function getStaticPaths() {
   const recepten = await getCollection("recepten", ({ data }) => !data.concept);
+  const recipes = await getCollection("recipes", ({ data }) => !data.concept);
+  const enTags = new Set(recipes.flatMap((r) => r.data.tags));
   const tags = [...new Set(recepten.flatMap((r) => r.data.tags))];
   return tags.map((tag) => ({
     params: { tag },
-    props: { recepten: recepten.filter((r) => r.data.tags.includes(tag)) },
+    props: {
+      recepten: recepten.filter((r) => r.data.tags.includes(tag)),
+      enTagBestaat: enTags.has(tag),
+    },
   }));
 }
 
 const { tag } = Astro.params;
-const { recepten } = Astro.props;
+const { recepten, enTagBestaat } = Astro.props;
 const fotos = fotosPerRecept();
+const wissel = {
+  nl: `/tag/${tag}`,
+  en: enTagBestaat ? `/en/tag/${tag}` : "/en/tags",
+};
 ---
 
-<Basis titel={`#${tag}`} beschrijving={`Recepten met de tag ${tag}.`}>
+<Basis
+  titel={`#${tag}`}
+  beschrijving={`Recepten met de tag ${tag}.`}
+  wissel={wissel}
+>
   <nav class="kruimel mono" aria-label="Kruimelpad">
     <a href="/recepten">recepten</a>
     <span aria-hidden="true"> / </span>

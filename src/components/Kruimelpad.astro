@@ -1,17 +1,20 @@
 ---
+import { route, tagPad, type Taal } from "../utils/teksten";
+
 interface Props {
   eersteTag?: string;
+  taal?: Taal;
 }
-const { eersteTag } = Astro.props;
+const { eersteTag, taal = "nl" } = Astro.props;
 ---
 
 <nav class="kruimelpad mono" aria-label="Kruimelpad">
-  <a href="/recepten">recepten</a>
+  <a href={route(taal, "recepten")}>{taal === "en" ? "recipes" : "recepten"}</a>
   {
     eersteTag && (
       <>
         <span aria-hidden="true"> / </span>
-        <a href={`/tag/${eersteTag}`}>{eersteTag}</a>
+        <a href={tagPad(taal, eersteTag)}>{eersteTag}</a>
       </>
     )
   }

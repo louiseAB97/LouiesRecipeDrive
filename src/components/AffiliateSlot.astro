@@ -1,6 +1,19 @@
+---
+import type { Taal } from "../utils/teksten";
+
+interface Props {
+  taal?: Taal;
+}
+const { taal = "nl" } = Astro.props;
+---
+
 <aside class="affiliate-slot mono" aria-label="Affiliate">
   <span class="muted">Affiliate-slot</span>
-  <p>Hier komt later een productaanbeveling of partnerlink.</p>
+  <p>
+    {taal === "en"
+      ? "A product recommendation or partner link will appear here later."
+      : "Hier komt later een productaanbeveling of partnerlink."}
+  </p>
 </aside>
 
 <style>

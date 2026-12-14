@@ -15,13 +15,17 @@ function escapeAttribuut(tekst: string): string {
     .replace(/>/g, "&gt;");
 }
 
-async function figuurHtml(foto: GenummerdeFoto, titel: string): Promise<string> {
+async function figuurHtml(
+  foto: GenummerdeFoto,
+  titel: string,
+  woord = "foto",
+): Promise<string> {
   const varianten = await Promise.all(
     BREEDTES.map((breedte) => getImage({ src: foto.meta, width: breedte, format: "webp" })),
   );
   const groot = varianten[varianten.length - 1];
   const srcset = varianten.map((v) => `${v.src} ${v.attributes.width}w`).join(", ");
-  const alt = escapeAttribuut(`${titel} – foto ${foto.nummer}`);
+  const alt = escapeAttribuut(`${titel} – ${woord} ${foto.nummer}`);
   return (
     `<figure class="stap-foto">` +
     `<img src="${groot.src}" srcset="${srcset}" sizes="(min-width: 56rem) 500px, 90vw"` +
@@ -41,6 +45,7 @@ export async function plaatsStapFotos(
   html: string,
   fotos: GenummerdeFoto[],
   titel: string,
+  fotoWoord = "foto",
 ): Promise<{ html: string; gebruikt: Set<number> }> {
   const perNummer = new Map(fotos.map((f) => [f.nummer, f]));
   const gebruikt = new Set<number>();
@@ -49,7 +54,7 @@ export async function plaatsStapFotos(
   for (const [, nummer] of html.matchAll(MARKERING_HTML)) {
     const foto = perNummer.get(Number(nummer));
     if (!foto || figuren.has(foto.nummer)) continue;
-    figuren.set(foto.nummer, await figuurHtml(foto, titel));
+    figuren.set(foto.nummer, await figuurHtml(foto, titel, fotoWoord));
     gebruikt.add(foto.nummer);
   }
 

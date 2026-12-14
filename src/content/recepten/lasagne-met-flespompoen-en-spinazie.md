@@ -9,7 +9,7 @@ intro: null
 ingredienten:
   - "700–800 gram verse spinazie"
   - "1 grote flespompoen"
-  - "0,75–1,0 liter volle melk"
+  - "3/4–1 liter volle melk"
   - "70 gram boter"
   - "3 eetlepels bloem"
   - "1 pak lasagnebladen van Granditalia"

@@ -13,7 +13,7 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import yaml
@@ -110,8 +110,10 @@ def main() -> None:
     zonder_intro = [s for s in statussen if "intro" in s.optioneel]
     met_waarschuwing = [s for s in statussen if s.waarschuwingen]
 
-    print(f"\n{len(statussen)} recepten ({len(actief)} gepubliceerd, "
-          f"{len(statussen) - len(actief)} concept)\n")
+    print(
+        f"\n{len(statussen)} recepten ({len(actief)} gepubliceerd, "
+        f"{len(statussen) - len(actief)} concept)\n"
+    )
     print(f"{len(zonder_foto)} recepten missen een foto")
     print(f"{len(zonder_personen)} recepten missen personen")
     print(f"{len(zonder_tags)} recepten missen tags")
@@ -139,7 +141,7 @@ def main() -> None:
             "bewerken — de Markdown-bestanden in src/content/recepten/ zijn de "
             "enige bron van waarheid."
         ),
-        "gegenereerd": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "gegenereerd": datetime.now(UTC).isoformat(timespec="seconds"),
         "totaal": len(statussen),
         "samenvatting": {
             "gepubliceerd": len(actief),

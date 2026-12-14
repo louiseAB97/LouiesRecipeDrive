@@ -1,13 +1,16 @@
 ---
+import { personenTekst, type Taal } from "../utils/teksten";
+
 interface Props {
   personen: number | null;
   prijs: string | null;
   tijd: number | null;
+  taal?: Taal;
 }
 
-const { personen, prijs, tijd } = Astro.props;
+const { personen, prijs, tijd, taal = "nl" } = Astro.props;
 const chips = [
-  personen ? `${personen} ${personen === 1 ? "persoon" : "personen"}` : null,
+  personen ? personenTekst(taal, personen) : null,
   prijs,
   tijd ? `${tijd} min` : null,
 ].filter(Boolean) as string[];

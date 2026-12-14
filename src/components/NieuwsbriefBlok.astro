@@ -1,31 +1,40 @@
 ---
+import type { Taal } from "../utils/teksten";
+
 interface Props {
   compact?: boolean;
+  taal?: Taal;
 }
-const { compact = false } = Astro.props;
+const { compact = false, taal = "nl" } = Astro.props;
 ---
 
 <aside class:list={["nieuwsbrief", { compact }]} aria-label="Nieuwsbrief">
-  {!compact && <h2>Blijf op de hoogte</h2>}
-  {compact && <h3>Nieuwsbrief</h3>}
+  {!compact && <h2>{taal === "en" ? "Stay in the loop" : "Blijf op de hoogte"}</h2>}
+  {compact && <h3>{taal === "en" ? "Newsletter" : "Nieuwsbrief"}</h3>}
   <p class="muted">
-    Nieuwe recepten en keukentips in je inbox. Geen spam, alleen lekkers.
+    {taal === "en"
+      ? "New recipes and kitchen tips in your inbox. No spam, just good food."
+      : "Nieuwe recepten en keukentips in je inbox. Geen spam, alleen lekkers."}
   </p>
   <form class="nieuwsbrief-form" action="#" method="post">
     <label class="visueel-verborgen" for={compact ? "mail-footer" : "mail-main"}
-      >E-mailadres</label
+      >{taal === "en" ? "Email address" : "E-mailadres"}</label
     >
     <input
       id={compact ? "mail-footer" : "mail-main"}
       type="email"
       name="email"
-      placeholder="jij@voorbeeld.nl"
+      placeholder={taal === "en" ? "you@example.com" : "jij@voorbeeld.nl"}
       autocomplete="email"
       required
     />
-    <button type="submit">Aanmelden</button>
+    <button type="submit">{taal === "en" ? "Sign up" : "Aanmelden"}</button>
   </form>
-  <p class="mono kleine-print muted">Binnenkort actief — de koppeling volgt.</p>
+  <p class="mono kleine-print muted">
+    {taal === "en"
+      ? "Coming soon — the hookup is on its way."
+      : "Binnenkort actief — de koppeling volgt."}
+  </p>
 </aside>
 
 <style>

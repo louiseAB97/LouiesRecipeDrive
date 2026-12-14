@@ -1,0 +1,21 @@
+repos:
+  - repo: local
+    hooks:
+      - id: check-recepten
+        name: Recepten checken (NL/EN-overeenkomst en conventies)
+        entry: uv run scripts/check_recepten.py
+        language: system
+        pass_filenames: false
+        files: ^src/content/(recepten|recipes)/.*\.md$
+      - id: ruff-check
+        name: Ruff lint
+        entry: uv run ruff check --fix scripts/ tests/
+        language: system
+        pass_filenames: false
+        files: ^(scripts|tests)/.*\.py$
+      - id: ruff-format
+        name: Ruff format
+        entry: uv run ruff format scripts/ tests/
+        language: system
+        pass_filenames: false
+        files: ^(scripts|tests)/.*\.py$

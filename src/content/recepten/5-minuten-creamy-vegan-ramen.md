@@ -1,5 +1,5 @@
 ---
-titel: 5 minuten Idioten Ramen
+titel: 5 minuten Creamy Vegan Ramen
 personen: 1
 prijs: null
 tags: [vegan]

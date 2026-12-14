@@ -1,6 +1,5 @@
 ---
 import { getImage } from "astro:assets";
-import type { CollectionEntry } from "astro:content";
 import type { ImageMetadata } from "astro";
 import Basis from "./Basis.astro";
 import Galerij from "../components/Galerij.astro";
@@ -15,23 +14,30 @@ import AffiliateSlot from "../components/AffiliateSlot.astro";
 import Suggesties from "../components/Suggesties.astro";
 import { genummerdeFotosPerRecept } from "../utils/fotos";
 import { isFotoMarkering, plaatsStapFotos } from "../utils/stapfotos";
+import { fotoWoord, type ReceptEntry, type Taal } from "../utils/teksten";
 
 interface Props {
-  recept: CollectionEntry<"recepten">;
-  alleRecepten: CollectionEntry<"recepten">[];
+  recept: ReceptEntry;
+  alleRecepten: ReceptEntry[];
   fotos: Map<string, ImageMetadata[]>;
+  taal?: Taal;
+  /** URL's van dit recept in beide talen, voor de taalwissel en hreflang. */
+  wissel?: { nl: string; en: string };
 }
 
-const { recept, alleRecepten, fotos } = Astro.props;
+const { recept, alleRecepten, fotos, taal = "nl", wissel } = Astro.props;
 const { titel, personen, prijs, tijd, tags, intro, ingredienten, toelichting } =
   recept.data;
-const genummerd = genummerdeFotosPerRecept().get(recept.id) ?? [];
+// Foto's staan op naam van de Nederlandse slug; EN-recepten kijken via `nl`.
+const genummerd =
+  genummerdeFotosPerRecept().get(recept.data.nl ?? recept.id) ?? [];
 const lijst = genummerd.map((f) => f.meta);
 
 const bereiding = await plaatsStapFotos(
   await Astro.slots.render("default"),
   genummerd,
   titel,
+  fotoWoord(taal),
 );
 const galerijFotos = genummerd
   .filter((f) => !bereiding.gebruikt.has(f.nummer))
@@ -47,10 +53,15 @@ const eersteAlinea = intro ? stripMarkdown(intro.split(/\n\s*\n/)[0]) : null;
 const beschrijving =
   eersteAlinea && eersteAlinea.length > 0
     ? eersteAlinea.slice(0, 160)
-    : `Recept voor ${titel} met ${ingredienten
-        .slice(0, 4)
-        .join(", ")
-        .toLowerCase()}.`;
+    : taal === "en"
+      ? `Recipe for ${titel} with ${ingredienten
+          .slice(0, 4)
+          .join(", ")
+          .toLowerCase()}.`
+      : `Recept voor ${titel} met ${ingredienten
+          .slice(0, 4)
+          .join(", ")
+          .toLowerCase()}.`;
 
 const beeldUrls: string[] = [];
 for (const foto of lijst) {
@@ -69,7 +80,7 @@ const jsonLd = {
   name: titel,
   description: beschrijving,
   url: new URL(Astro.url.pathname, Astro.site).toString(),
-  inLanguage: "nl",
+  inLanguage: taal,
   ...(beeldUrls.length > 0 && { image: beeldUrls }),
   ...(ingredienten.length > 0 && {
     recipeIngredient: ingredienten.map((i) => i.replace(/\s*\*+\s*$/, "")),
@@ -81,7 +92,10 @@ const jsonLd = {
       text: tekst,
     })),
   }),
-  ...(personen && { recipeYield: `${personen} personen` }),
+  ...(personen && {
+    recipeYield:
+      taal === "en" ? `${personen} servings` : `${personen} personen`,
+  }),
   ...(tijd && { totalTime: `PT${tijd}M` }),
   ...(tags.length > 0 && { keywords: tags.join(", ") }),
 };
@@ -92,33 +106,35 @@ const jsonLd = {
   beschrijving={beschrijving}
   ogAfbeelding={beeldUrls[0]}
   jsonLd={jsonLd}
+  taal={taal}
+  wissel={wissel}
 >
   <article class:list={["recept-grid", { "zonder-fotos": galerijFotos.length === 0 }]}>
-    <div class="vlak-kruimelpad"><Kruimelpad eersteTag={tags[0]} /></div>
+    <div class="vlak-kruimelpad"><Kruimelpad eersteTag={tags[0]} taal={taal} /></div>
     <h1 class="vlak-titel">{titel}</h1>
     <div class="vlak-meta">
-      <MetaChips personen={personen} prijs={prijs} tijd={tijd} />
+      <MetaChips personen={personen} prijs={prijs} tijd={tijd} taal={taal} />
     </div>
-    <div class="vlak-tags"><Tags tags={tags} /></div>
+    <div class="vlak-tags"><Tags tags={tags} taal={taal} /></div>
     {intro && <div class="vlak-intro"><Intro tekst={intro} /></div>}
     {
       galerijFotos.length > 0 && (
         <div class="vlak-fotos">
-          <Galerij fotos={galerijFotos} titel={titel} />
+          <Galerij fotos={galerijFotos} titel={titel} taal={taal} />
         </div>
       )
     }
     <div class="vlak-benodigdheden">
-      <Ingredienten ingredienten={ingredienten} personen={personen} />
+      <Ingredienten ingredienten={ingredienten} personen={personen} taal={taal} />
       {toelichting && <Toelichting tekst={toelichting} />}
     </div>
     <div class="vlak-bereiding">
-      <Bereiding><Fragment set:html={bereiding.html} /></Bereiding>
+      <Bereiding taal={taal}><Fragment set:html={bereiding.html} /></Bereiding>
     </div>
-    <div class="vlak-affiliate"><AffiliateSlot /></div>
+    <div class="vlak-affiliate"><AffiliateSlot taal={taal} /></div>
   </article>
 
-  <Suggesties huidig={recept} alle={alleRecepten} fotos={fotos} />
+  <Suggesties huidig={recept} alle={alleRecepten} fotos={fotos} taal={taal} />
 </Basis>
 
 <style>

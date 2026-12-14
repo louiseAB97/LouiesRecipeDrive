@@ -1,0 +1,58 @@
+---
+import type { Taal } from "../utils/teksten";
+
+interface Props {
+  taal: Taal;
+  /** URL van deze pagina in het Nederlands. */
+  nl: string;
+  /** URL van deze pagina in het Engels. */
+  en: string;
+}
+const { taal, nl, en } = Astro.props;
+---
+
+<span class="taalwissel mono" aria-label="Taal / Language">
+  {
+    taal === "nl" ? (
+      <>
+        <span class="actief" aria-current="true">NL</span>
+        <span aria-hidden="true">·</span>
+        <a href={en} hreflang="en" lang="en">EN</a>
+      </>
+    ) : (
+      <>
+        <a href={nl} hreflang="nl" lang="nl">NL</a>
+        <span aria-hidden="true">·</span>
+        <span class="actief" aria-current="true">EN</span>
+      </>
+    )
+  }
+</span>
+
+<style>
+  .taalwissel {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ruimte-xs);
+    font-size: 0.8rem;
+    color: var(--grijs);
+  }
+
+  .taalwissel a {
+    color: var(--grijs);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .taalwissel a:hover {
+    color: var(--inkt);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .taalwissel .actief {
+    color: var(--inkt);
+  }
+</style>

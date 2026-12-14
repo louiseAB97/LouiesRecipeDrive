@@ -20,5 +20,5 @@ fotos/origineel/*
 fotos/werk/*
 !fotos/**/.gitkeep
 
-# Geheimen (OpenAI API-key)
+# Lokale omgevingsvariabelen en geheimen
 .env

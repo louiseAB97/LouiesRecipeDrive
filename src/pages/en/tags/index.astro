@@ -1,0 +1,69 @@
+---
+import { getCollection } from "astro:content";
+import Basis from "../../../layouts/Basis.astro";
+
+const recipes = await getCollection("recipes", ({ data }) => !data.concept);
+const teller = new Map<string, number>();
+for (const recipe of recipes) {
+  for (const tag of recipe.data.tags) {
+    teller.set(tag, (teller.get(tag) ?? 0) + 1);
+  }
+}
+const tags = [...teller.keys()].sort();
+---
+
+<Basis
+  titel="Tags"
+  beschrijving="Browse all tags of Louie's Recipe Drive."
+  taal="en"
+  wissel={{ nl: "/tags", en: "/en/tags" }}
+>
+  <h1>Tags</h1>
+  {
+    tags.length === 0 ? (
+      <p class="muted">
+        There are no tags yet. Add them in a recipe's frontmatter (e.g.{" "}
+        <code>tags: [pasta, quick]</code>).
+      </p>
+    ) : (
+      <ul class="taglijst" role="list">
+        {tags.map((tag) => (
+          <li>
+            <a href={`/en/tag/${tag}`}>
+              <span class="tag">#{tag}</span>
+              <span class="mono muted">
+                {teller.get(tag)} {teller.get(tag) === 1 ? "recipe" : "recipes"}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</Basis>
+
+<style>
+  .taglijst {
+    list-style: none;
+    margin: var(--ruimte-l) 0 0;
+    padding: 0;
+  }
+
+  .taglijst a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--ruimte-m);
+    padding: var(--ruimte-s) 0;
+    border-bottom: var(--regel-haarlijn);
+    text-decoration: none;
+  }
+
+  .taglijst .tag {
+    font-family: var(--font-mono);
+  }
+
+  .taglijst a:hover .tag {
+    color: var(--accent-hover);
+  }
+</style>
