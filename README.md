@@ -151,8 +151,10 @@ ook `overzicht.json` (automatisch gegenereerd, niet aanpassen).
    **Pages** → **Connect to Git** en kies de repo.
 3. Instellingen: build command `npm run build`, output directory `dist`.
 4. Elke `git push` naar de hoofdbranch bouwt de site dan automatisch opnieuw.
-5. Pas daarna het domein in `astro.config.mjs` (`site:`) en `public/robots.txt`
-   aan naar je eigen domein, en commit opnieuw.
+5. Voeg bij het Pages-project onder **Custom domains** `louiesrecipedrive.com`
+   toe. Het domein staat al in `astro.config.mjs` (`site:`) en
+   `public/robots.txt` voor canonical-links en de sitemap.
+6. Controleer na publicatie de site en `https://louiesrecipedrive.com/sitemap-index.xml`.
 
 ## Structuur
 

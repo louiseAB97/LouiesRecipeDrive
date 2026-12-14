@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://louies-recipe-drive.pages.dev/sitemap-index.xml
+Sitemap: https://louiesrecipedrive.com/sitemap-index.xml
