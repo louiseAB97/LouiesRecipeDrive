@@ -9,7 +9,7 @@ intro: "Dit recept komt orspronkelijk van Mob Kitchen en hebben wij nagemaakt zo
 ingredienten:
   - 250 gram gnocchi
   - 2 eetlepels zonnebloemolie
-  - 1 eetlepel olijfolie
+  - 1 eetlepel extra vierge olijfolie
   - 300 gram dikke groene asperges
   - 200 gram creme fraiche
   - 150-200 gram doperwten

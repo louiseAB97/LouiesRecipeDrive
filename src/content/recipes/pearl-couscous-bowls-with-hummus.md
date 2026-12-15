@@ -36,7 +36,7 @@ Drain the couscous, discard the eggs, and immediately add two peeled garlic clov
 
 For the oven roasted toppings preheat oven to 200 °C. Drain the chickpeas and pat them dry with lots kitchen paper. It is ok if some skins get loosened. Mix the chickpeas with sunflower oil and add all the spices. Arrange over a large baking tray lined with parchment paper.   
 
-In a separate small baking dish add the tomatoes with some olive oil, salt and rosemary, place this in a free corner of the baking tray and place everything in the oven.
+In a separate small baking dish add the tomatoes with some extra virgin olive oil, salt and rosemary, place this in a free corner of the baking tray and place everything in the oven.
 
 After 15 minutes make some space to roast the cashews; we want them slightly browned, so make sure they don't burn. 
 

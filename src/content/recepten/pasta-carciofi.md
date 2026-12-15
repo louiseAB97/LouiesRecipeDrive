@@ -11,7 +11,7 @@ ingredienten:
   - 1 citroen
   - 5 tenen knoflook, in plakjes
   - 500 g rigatoni
-  - 100 ml olijfolie
+  - 100 ml extra vierge olijfolie
   - 1 handje kalamata olijven
   - pecorino
   - chiliflakes

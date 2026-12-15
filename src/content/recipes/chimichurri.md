@@ -15,7 +15,7 @@ ingredienten:
   - 1 tablespoon red wine vinegar
   - juice of half a lime
   - 1 red chilli, chopped
-  - 250-400ml virgin olive oil, enough to cover everything
+  - 250-400ml extra virgin olive oil, enough to cover everything
   - Salt to taste
 toelichting: null
 nl: chimichurri

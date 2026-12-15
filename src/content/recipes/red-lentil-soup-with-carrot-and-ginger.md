@@ -23,7 +23,7 @@ nl: rode-linzensoep-met-wortel-en-gember
 
 Preheat the oven for the pita breads.
 
-Dice the onion and chop the ginger. Fry them in olive oil over medium heat in a soup pot.
+Dice the onion and chop the ginger. Fry them in extra virgin olive oil over medium heat in a soup pot.
 
 Meanwhile, slice the carrot and add it to the pot. Cook until everything starts to take on a little colour. Add the tomatoes and break them up a little with a wooden spoon.
 
@@ -31,4 +31,4 @@ Rinse the lentils in a colander until the water runs clear, then add them to the
 
 Cook for 15-20 minutes, then taste to see whether the lentils are soft. Once they are, turn off the heat and put the pita breads in the oven.
 
-Finally, blend the soup with a stick blender and serve with coriander, chilli flakes, lemon and extra olive oil. The pita breads (with hummus) alongside turn it into a full meal.
+Finally, blend the soup with a stick blender and serve with coriander, chilli flakes, lemon and more extra virgin olive oil. The pita breads (with hummus) alongside turn it into a full meal.

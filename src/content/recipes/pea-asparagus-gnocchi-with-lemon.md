@@ -9,7 +9,7 @@ intro: "This recipe originally came from Mob Kitchen. We recreated it without th
 ingredienten:
   - 250 g gnocchi
   - 2 tbsp sunflower oil
-  - 1 tbsp olive oil
+  - 1 tbsp extra virgin olive oil
   - 300 g thick green asparagus
   - 200 g creme fraiche
   - 150-200 g peas

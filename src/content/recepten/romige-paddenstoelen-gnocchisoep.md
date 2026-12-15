@@ -9,7 +9,7 @@ intro: "Toen ik voor het eerst een recept zag met gnocchi en bonen erin dacht ik
 ingredienten:
   - verse rozemarijn en tijm
   - 1 kleine rode ui of sjalot, fijn gesneden
-  - 2 eetlepels olijfolie
+  - 2 eetlepels extra vierge olijfolie
   - 1 scheut rode wijn
   - 250 gram champignons
   - 1 pak gnocchi of chicchi di patate *
@@ -24,7 +24,7 @@ toelichting: |
 ---
 
 Snipper de ui, en snijd de champignons in plakjes. 
-Bak in een koekenpan waar je ee deksel voor hebt op middelhoog vuur eerst de ui in olijfolie en voeg na een paar minuutjes de champignons toe. Bak alles totdat het goed goudbruin begint te worden. Dit zal zeker 5 min duren. 
+Bak in een koekenpan waar je ee deksel voor hebt op middelhoog vuur eerst de ui in extra vierge olijfolie en voeg na een paar minuutjes de champignons toe. Bak alles totdat het goed goudbruin begint te worden. Dit zal zeker 5 min duren.
 
 Voeg tijdens het bakken ook 1 a 2 takjes verse rozemarijn toe en wat takjes verse tijm. 
 En snijd ondertussen de gnocchi door tweeen als je gewone gnocchi gebruikt ipv chicchi.

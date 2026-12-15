@@ -10,7 +10,7 @@ ingredienten:
  - 250 grams gnocchi * 
  - sea salt 
  - 3 cloves garlic, sliced
- - 1 1/2 tbsp olive oil 
+ - 1 1/2 tbsp extra virgin olive oil
  - 150 g (frozen) precooked cocktail shrimps
  - 1 can cooked whole tomatoes
  - 3 heaped tbsp mascarpone, or more
@@ -23,7 +23,7 @@ nl: romige-gnocchi-met-tomaat-garnalen-en-pesto
 
 Prepare water for cooking the gnocchi. Especially with gnocchi it is super important to salt properly, so use seasalt and taste the water to make sure its (almost) as salt as the sea. 
 
-Peel and slice garlic into 1 1/2 mm slices. Heat olive oil in a frying pan and fry the garlic untill slightly golden. Get your shrimps out of the freezer and add them into the garlic oil for a minute. Use a spatula to remove the shrimps from the pan into a bowl, we dont want them to overcook and shrink. 
+Peel and slice garlic into 1 1/2 mm slices. Heat extra virgin olive oil in a frying pan and fry the garlic untill slightly golden. Get your shrimps out of the freezer and add them into the garlic oil for a minute. Use a spatula to remove the shrimps from the pan into a bowl, we dont want them to overcook and shrink.
 
 In the same pan add the canned tomatoes and squish them with the back of a slotted spoon. Cook the tomato sauce for 5-10 minutes. What we are looking for is a little bit of caramelization. 
 When the tomato sauce begins to caramelize add the shrimps, pesto, and mascarpone. Softly mix but dont overdo this step, its actually nice when the pesto and mascarpone arent fully blended in. Taste, adjust salt and pepper turn off the heat.

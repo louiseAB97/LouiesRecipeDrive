@@ -5,11 +5,11 @@ prijs: null
 tags: []
 tijd: 120
 concept: false
-intro: "Mijn moeder is een luie kok, daarom zweert ze bij ovenrecepten. Dit is een van de recepten die vroeger op zondag steevast op tafel stonden. Het is vrij simpel en het geheim is tijd. Combineer tijd, zout, uien en vet (van de olijfolie en de kip) en waardeer wat tijd met een maaltijd kan doen. Ouderwets koken."
+intro: "Mijn moeder is een luie kok, daarom zweert ze bij ovenrecepten. Dit is een van de recepten die vroeger op zondag steevast op tafel stonden. Het is vrij simpel en het geheim is tijd. Combineer tijd, zout, uien en vet (van de extra vierge olijfolie en de kip) en waardeer wat tijd met een maaltijd kan doen. Ouderwets koken."
 ingredienten:
   - 4 kippenbouten (dij en drumstick)
   - 3 el kerriepoeder *
-  - 5-6 el olijfolie *
+  - 5-6 el extra vierge olijfolie *
   - 1 el gedroogde rozemarijn
   - 4 paprika's
   - 10 middelgrote witte uien
@@ -18,9 +18,9 @@ toelichting: |
   \* Dit is een familierecept en de hoeveelheid hangt af van hoeveel je ervan houdt.
 ---
 
-Bestrooi de kippenbouten rondom met flink veel zout. Wrijf ze daarna in met kerriepoeder en 3 el olijfolie; gebruik handschoenen om kerriehanden en -nagels te voorkomen. Laat minstens 30 minuten marineren.
+Bestrooi de kippenbouten rondom met flink veel zout. Wrijf ze daarna in met kerriepoeder en 3 el extra vierge olijfolie; gebruik handschoenen om kerriehanden en -nagels te voorkomen. Laat minstens 30 minuten marineren.
 
-Pel ondertussen de uien en halveer ze in de lengte. Snijd elke paprika grof in 5 brede, baksteenvormige stukken. Meng de uien en paprika met 2 eetlepels olijfolie. Gebruik je aardappels, halveer ze dan in de lengte en voeg nog twee eetlepels olie toe. Breng op smaak met zout en peper.
+Pel ondertussen de uien en halveer ze in de lengte. Snijd elke paprika grof in 5 brede, baksteenvormige stukken. Meng de uien en paprika met 2 eetlepels extra vierge olijfolie. Gebruik je aardappels, halveer ze dan in de lengte en voeg nog twee eetlepels olie toe. Breng op smaak met zout en peper.
 
 Leg de paprika's en uien samen met de kippenbouten in een grote ovenschaal, voeg water toe en dek af met aluminiumfolie.
 

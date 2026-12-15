@@ -35,7 +35,7 @@ Giet de couscous af, haal de eieren eruit en voeg meteen twee gepelde tenen knof
 
 Verwarm voor de geroosterde toppings de oven voor op 200 °C. Laat de kikkererwten uitlekken en dep ze goed droog met veel keukenpapier. Het is niet erg als er wat velletjes loslaten. Meng de kikkererwten met zonnebloemolie en voeg alle specerijen toe. Verdeel ze over een grote bakplaat met bakpapier.
 
-Doe de tomaatjes in een apart klein ovenschaaltje met wat olijfolie, zout en rozemarijn, zet dit in een vrije hoek van de bakplaat en zet alles in de oven.
+Doe de tomaatjes in een apart klein ovenschaaltje met wat extra vierge olijfolie, zout en rozemarijn, zet dit in een vrije hoek van de bakplaat en zet alles in de oven.
 
 Maak na 15 minuten wat ruimte om de cashewnoten te roosteren; we willen ze licht gebruind, dus let op dat ze niet verbranden.
 

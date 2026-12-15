@@ -11,7 +11,7 @@ ingredienten:
   - 1 lemon
   - 5 garlic cloves, sliced
   - 500 g rigatoni
-  - 100 ml olive oil
+  - 100 ml extra virgin olive oil
   - 1 handful Kalamata olives
   - pecorino
   - chilli flakes

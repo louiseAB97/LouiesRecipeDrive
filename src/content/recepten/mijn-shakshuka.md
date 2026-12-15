@@ -5,7 +5,7 @@ prijs: null
 tags: []
 tijd: 20
 concept: false
-intro: "Ondanks dat ik geen enkele Midden-Oosterse roots heb, heb ik door de jaren heen op de een of andere manier mijn eigen versie van shakshuka geperfectioneerd. Deze is op een gegeven moment ook een soort traditie voor de brakke zaterdaglunch geworden. Anyways, dit is hoe ik mijn shakshuka het liefst eetr eet. Hopelijk vind jij hem ook lekker!"
+intro: "Ondanks dat ik geen enkele Midden-Oosterse roots heb, heb ik door de jaren heen op de een of andere manier mijn eigen versie van shakshuka geperfectioneerd. Deze is op een gegeven moment ook een soort traditie voor de brakke zaterdaglunch geworden. Anyways, dit is hoe ik mijn shakshuka het liefst eet. Hopelijk vind jij hem ook lekker!"
 ingredienten:
   - 4-6 eieren, afhankelijk van grootte en honger
   - 150 g feta
@@ -38,4 +38,4 @@ Laat 5-10 minuten sudderen met het deksel op de pan. Breek ondertussen voorzicht
 
 Als de saus klaar is met sudderen, proef je en breng je eerst de specerijen op smaak. Maak daarna met de achterkant van de lepel kuiltjes voor de eieren. Laat de eieren voorzichtig in de kuiltjes glijden en doe het deksel er weer op. Op middelhoog vuur hebben de eieren ongeveer 2 minuten nodig om te stollen. Ze zijn klaar als de bovenkant van het eiwit ondoorzichtig wit wordt.
 
-Zet het vuur uit, bestrooi de eieren met zout en peper en besprenkel met olijfolie, kruiden en feta.
+Zet het vuur uit, bestrooi de eieren met zout en peper en besprenkel met extra vierge olijfolie, kruiden en feta.

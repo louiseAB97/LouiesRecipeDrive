@@ -22,7 +22,7 @@ toelichting: null
 
 Zet de oven aan voor de pita.
 
-Snij de ui en gember in blokjes en bak in olijfolie op middelhoog vuur in een soeppan. 
+Snij de ui en gember in blokjes en bak in extra vierge olijfolie op middelhoog vuur in een soeppan.
 
 Snij ondertussen de wortel en gooi die erbij totdat alles een beetje kleur krijgt. Voeg dan de tomaten toe en prak ze een beetje met een pollepel.
 
@@ -30,6 +30,6 @@ Was de linzen in een vergiet totdat het water niet meer wit is en gooi de linzen
 
 Kook 15-20 min en proef dan of de linzen al zacht zijn. Als de linzen zacht zijn kan je het vuur uitzetten en de pitas in de oven stoppen. 
 
-Pureer tot slot de soep met een staafmixer, en serveer met koriander, chiliflakes, citroen en extra olijfolie. De pita broodjes (met houmous) ernaast maken er een volwaardige maaltijd van. 
+Pureer tot slot de soep met een staafmixer, en serveer met koriander, chiliflakes, citroen en wat extra vierge olijfolie. De pita broodjes (met houmous) ernaast maken er een volwaardige maaltijd van.
 
 

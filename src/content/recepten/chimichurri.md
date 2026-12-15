@@ -15,7 +15,7 @@ ingredienten:
   - 1 eetlepel rodewijnazijn
   - sap van een halve limoen
   - 1 rode chilipeper, gehakt
-  - 250-400 ml olijfolie, genoeg om alles onder te laten staan
+  - 250-400 ml extra vierge olijfolie, genoeg om alles onder te laten staan
   - zout naar smaak
 toelichting: null
 ---

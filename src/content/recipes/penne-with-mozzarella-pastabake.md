@@ -20,7 +20,7 @@ nl: pastaschotel-met-penne-en-mozzarella
 ---
 
 Put on a pan of generously salted water. Taste it if you like; it should be as salty as the sea.  
-Slice a white onion into half-rings, fry in olive oil over low heat until lightly caramelised, deglaze with wine and add the tomato sauce.  
+Slice a white onion into half-rings, fry in extra virgin olive oil over low heat until lightly caramelised, deglaze with wine and add the tomato sauce.
 
 Let the sauce bubble away until the pasta is done, and meanwhile slice 4 balls of mozzarella. In the meantime, cook the pasta (2 min less than stated on the packet).  
 

@@ -5,11 +5,11 @@ prijs: null
 tags: []
 tijd: 120
 concept: false
-intro: "My mom is a lazy cook, thats why she swears by oven recipes. This is one of the recipes that used to be a staple on Sundays. It is pretty simple and the secret is time. Combine time, salt, onions and fats (from the olive oil and chicken) and appreciate what time can do to a meal. Old fashioned cooking" 
+intro: "My mom is a lazy cook, thats why she swears by oven recipes. This is one of the recipes that used to be a staple on Sundays. It is pretty simple and the secret is time. Combine time, salt, onions and fats (from the extra virgin olive oil and chicken) and appreciate what time can do to a meal. Old fashioned cooking"
 ingredienten:
   - 4 chicken legs (thigh and drumstick)
   - 3 tbsp curry powder *
-  - 5-6 tbsp olive oil *
+  - 5-6 tbsp extra virgin olive oil *
   - 1 tbsp dried rosemary
   - 4 bell peppers
   - 10 medium white onions 
@@ -19,9 +19,9 @@ toelichting:
 nl: mamas-kip-met-paprika-uien-en-kerrie
 ---
 
-Salt the chicken legs all over with lots of salt. Then rub them with curry powder and 3 tbsp of olive oil, use gloves to prevent curry hands and nails.  Leave to marinate for at least 30 minutes.
+Salt the chicken legs all over with lots of salt. Then rub them with curry powder and 3 tbsp of extra virgin olive oil, use gloves to prevent curry hands and nails.  Leave to marinate for at least 30 minutes.
 
-Meanwhile peel the onions and halve them lengthwise. Chop each bell pepper roughly into 5 wide brick shaped pieces. Mix the onions and peppers with 2 tablespoons of olive oil. If using potatoes slice  them in halves lengthwise and add two more tablespoons of oil. Season with salt and pepper.
+Meanwhile peel the onions and halve them lengthwise. Chop each bell pepper roughly into 5 wide brick shaped pieces. Mix the onions and peppers with 2 tablespoons of extra virgin olive oil. If using potatoes slice  them in halves lengthwise and add two more tablespoons of oil. Season with salt and pepper.
 
 Arrange the peppers and onions in a large baking tray together with the chicken legs, add water and cover with tinfoil
 

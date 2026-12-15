@@ -10,7 +10,7 @@ ingredienten:
   - 250 g orzo
   - 1 white onion, finely chopped
   - 2 garlic cloves, roughly chopped
-  - 2 tbsp olive oil
+  - 2 tbsp extra virgin olive oil
   - 1 chicken stock cube
   - 1 (organic) zucchini *
   - 1 organic lemon, zest and juice *
@@ -33,7 +33,7 @@ Boil some water in a kettle.
 
 Put the ground chicken in a bowl with the egg, panko, paprika, garlic powder and dill. Check the packaging to see whether the chicken already contains salt; add some if needed, along with plenty of black pepper. Shape into 6 meatballs and flatten them slightly, somewhere between a meatball and a burger. Fry in a skillet with 1 tbsp of the oil. Turn as needed and, when they are nearly cooked, squeeze plenty of lemon juice over them and let it cook into the meatballs.
 
-Meanwhile, gently cook the onion in olive oil in a pan with a lid over low to medium heat. Add the garlic, taking care not to brown it. Add the orzo and cook for about a minute until it turns slightly golden. Pour in enough water to cover the orzo and crumble in the stock cube.
+Meanwhile, gently cook the onion in extra virgin olive oil in a pan with a lid over low to medium heat. Add the garlic, taking care not to brown it. Add the orzo and cook for about a minute until it turns slightly golden. Pour in enough water to cover the orzo and crumble in the stock cube.
 
 Let it simmer gently, risotto-style. Keep an eye on the pan, stir occasionally and add more water once or twice if needed.
 
@@ -43,4 +43,4 @@ Cut the zucchini into ribbons. This is a little hard to explain, so take a look 
 
 Once the zucchini is cut, taste the orzo to see whether it is nearly done and whether the broth is seasoned enough. It can be quite salty at this point, as the zucchini is still to come. Add the zucchini, lemon zest and a generous handful of basil leaves. Stir, cover and let the zucchini cook for about 3 minutes; a little bite is nice.
 
-Serve with extra basil and lemon wedges, and, if you like, chilli flakes or a drizzle of olive oil.
+Serve with extra basil and lemon wedges, and, if you like, chilli flakes or a drizzle of extra virgin olive oil.

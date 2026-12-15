@@ -39,4 +39,4 @@ Simmer with the lid on for 5-10 minutes. In the meanwhile carefully break the eg
 
 After the sauce is done simmering, taste and adjust spices first and then create holes for the eggs with the back of the spoon. Carefully slide the eggs into the holes and cover with the lid again. On medium heat the eggs will need about 2 minutes to set. You will know this is ready when the top of the egg becomes opaque white. 
 
-Turn the heat off, add salt and pepper on top of the eggs, sprinkle with olive oil, herbs and feta
+Turn the heat off, add salt and pepper on top of the eggs, sprinkle with extra virgin olive oil, herbs and feta

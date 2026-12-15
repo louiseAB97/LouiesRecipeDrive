@@ -10,7 +10,7 @@ ingredienten:
   - 250 gram gnocchi *
   - zeezout
   - 3 tenen knoflook, in plakjes
-  - 1 1/2 el olijfolie
+  - 1 1/2 el extra vierge olijfolie
   - 150 g (diepvries) voorgekookte cocktailgarnalen
   - 1 blik gepelde tomaten
   - 3 volle el mascarpone, of meer
@@ -22,7 +22,7 @@ toelichting: |
 
 Zet water op voor de gnocchi. Juist bij gnocchi is het super belangrijk om goed te zouten, dus gebruik zeezout en proef het water om zeker te weten dat het (bijna) zo zout is als de zee.
 
-Pel de knoflook en snijd in plakjes van 1 1/2 mm. Verhit olijfolie in een koekenpan en bak de knoflook tot hij lichtgoud is. Haal je garnalen uit de vriezer en bak ze een minuutje mee in de knoflookolie. Schep de garnalen met een spatel uit de pan in een kom; we willen niet dat ze te gaar worden en krimpen.
+Pel de knoflook en snijd in plakjes van 1 1/2 mm. Verhit extra vierge olijfolie in een koekenpan en bak de knoflook tot hij lichtgoud is. Haal je garnalen uit de vriezer en bak ze een minuutje mee in de knoflookolie. Schep de garnalen met een spatel uit de pan in een kom; we willen niet dat ze te gaar worden en krimpen.
 
 Doe in dezelfde pan de tomaten uit blik en plet ze met de achterkant van een spatel. Kook de tomatensaus 5-10 minuten. We willen een klein beetje karamelisatie.  
 Als de tomatensaus begint te karameliseren, voeg je de garnalen, pesto en mascarpone toe. Meng voorzichtig maar overdrijf niet; het is juist mooi als de pesto en mascarpone niet helemaal zijn opgenomen. Proef, breng op smaak met zout en peper en zet het vuur uit.

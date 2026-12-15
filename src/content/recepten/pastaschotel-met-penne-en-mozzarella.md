@@ -19,7 +19,7 @@ toelichting: null
 ---
 
 Zet een pan met ruim gezouten water op. Proef eventueel; het moet zo zout zijn als de zee.  
-Snijd een witte ui in halve ringen, bak in olijfolie op laag vuur tot hij licht gekarameliseerd is, blus af met wijn en voeg de tomatensaus toe.
+Snijd een witte ui in halve ringen, bak in extra vierge olijfolie op laag vuur tot hij licht gekarameliseerd is, blus af met wijn en voeg de tomatensaus toe.
 
 Laat het sausje pruttelen tot de pasta gaar is en snijd ondertussen 4 bollen mozzarella in plakken. Kook ondertussen de pasta (2 minuten korter dan aangegeven op de verpakking).
 

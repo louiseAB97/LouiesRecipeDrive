@@ -9,7 +9,7 @@ intro: "When I first saw a recipe with both gnocchi and beans, I thought it soun
 ingredienten:
   - Fresh rosemary and thyme
   - 1 small red onion or shallot, finely chopped
-  - 2 tbsp olive oil
+  - 2 tbsp extra virgin olive oil
   - A splash of red wine
   - 250 g mushrooms
   - 1 pack of gnocchi or chicchi di patate *
@@ -24,7 +24,7 @@ toelichting: |
 nl: romige-paddenstoelen-gnocchisoep
 ---
 
-Finely chop the onion and slice the mushrooms. Heat the olive oil in a skillet with a lid over medium-high heat. Cook the onion first, then add the mushrooms after a few minutes. Fry until everything is nicely golden brown; this will take at least 5 minutes.
+Finely chop the onion and slice the mushrooms. Heat the extra virgin olive oil in a skillet with a lid over medium-high heat. Cook the onion first, then add the mushrooms after a few minutes. Fry until everything is nicely golden brown; this will take at least 5 minutes.
 
 While they cook, add 1 or 2 sprigs of fresh rosemary and a few sprigs of thyme. If using regular gnocchi, cut them in half in the meantime.
 
