@@ -5,7 +5,7 @@ prijs: null
 tags: []
 tijd: null
 concept: false
-intro: "Chimichurri. Wat zal ik zeggen. Ik zeg wat ik altijd zeg: MOEDER ALLER SAUZEN. Klassiek geserveerd over gegrilde biefstuk van de barbecue, maar chimichurri is lekker bij alles. Geloof me, ik heb restjes chimi al gecombineerd met van alles, van mayonaise (pro-tip!) tot garnalen en bulgur, hummus, zoete aardappel en zelfs saladedressings. Maak een belachelijk grote portie en wees niet bang voor de hoeveelheid olie. Chimichurri-olie is heilig :)"
+intro: "Chimichurri. Wat zal ik zeggen. Ik zeg wat ik altijd zeg: Mother of sauces! Klassiek geserveerd over gegrilde biefstuk van de barbecue, maar chimichurri is lekker bij alles. Geloof me, ik heb restjes chimi al gecombineerd met van alles, van mayonaise (pro-tip!) tot garnalen en bulgur, hummus, zoete aardappel en zelfs saladedressings. Maak een belachelijk grote portie en wees niet bang voor de hoeveelheid olie. Chimichurri-olie is heilig :)"
 ingredienten:
   - 1 grote bos koriander
   - 1/2 bos peterselie
