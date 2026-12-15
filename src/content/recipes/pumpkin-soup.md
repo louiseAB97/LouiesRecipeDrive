@@ -4,7 +4,7 @@ personen: 4
 prijs: null
 tags: []
 tijd: null
-concept: false
+concept: true
 intro: null
 ingredienten:
   - 1 Hokkaido pumpkin (no butternut squash!)
