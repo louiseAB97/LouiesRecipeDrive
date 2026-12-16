@@ -12,6 +12,7 @@ import Intro from "../components/Intro.astro";
 import Bereiding from "../components/Bereiding.astro";
 import AffiliateSlot from "../components/AffiliateSlot.astro";
 import Suggesties from "../components/Suggesties.astro";
+import Reacties from "../components/Reacties.astro";
 import { genummerdeFotosPerRecept } from "../utils/fotos";
 import { isFotoMarkering, plaatsStapFotos } from "../utils/stapfotos";
 import { fotoWoord, type ReceptEntry, type Taal } from "../utils/teksten";
@@ -135,6 +136,7 @@ const jsonLd = {
   </article>
 
   <Suggesties huidig={recept} alle={alleRecepten} fotos={fotos} taal={taal} />
+  <Reacties slug={recept.data.nl ?? recept.id} taal={taal} />
 </Basis>
 
 <style>

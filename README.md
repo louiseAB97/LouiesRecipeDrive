@@ -2,7 +2,8 @@
 
 Een snelle, statische receptensite gebouwd met [Astro](https://astro.build).
 De recepten staan als losse Markdown-bestanden in `src/content/recepten/` —
-dat is de enige bron van waarheid. Er is geen database en geen server.
+dat is de enige bron van waarheid voor recepten. Reacties gebruiken apart
+Cloudflare D1 en Pages Functions; de receptpagina's blijven statisch.
 
 ## Benodigd
 
@@ -26,6 +27,7 @@ dat is de enige bron van waarheid. Er is geen database en geen server.
 | `npm run build`   | Bouwt de statische site naar `dist/` (dat zet je online).      |
 | `npm run preview` | Bekijkt de gebouwde versie lokaal.                             |
 | `npm run status`  | Toont wat er per recept nog ontbreekt en schrijft `overzicht.json`. |
+| `node --test tests/comments.test.js` | Test de reactie-API zonder live diensten. |
 
 ## Lokaal testen
 
@@ -156,6 +158,46 @@ ook `overzicht.json` (automatisch gegenereerd, niet aanpassen).
    `public/robots.txt` voor canonical-links en de sitemap.
 6. Controleer na publicatie de site en `https://louiesrecipedrive.com/sitemap-index.xml`.
 
+## Reacties inschakelen
+
+Receptpagina's worden statisch gebouwd; reacties lopen via Pages Functions
+(`functions/api/`) en D1. Lokaal in `npm run dev` verschijnt tijdelijk
+"Reacties zijn tijdelijk niet beschikbaar": Astro start geen Pages Functions.
+Voer geen echte API-sleutels in Git in.
+
+1. Open de aangemaakte D1-database in Cloudflare en voer de SQL uit
+   `database/comments.sql` uit in de D1-console (zo nodig de `CREATE TABLE`
+   en `CREATE INDEX` afzonderlijk). Dit maakt uitsluitend nieuwe tabellen/
+   indexen aan. Koppel de database daarna aan het **Pages-project** onder
+   **Settings → Bindings → Add → D1 database** met bindingnaam `COMMENTS_DB`.
+2. Zet onder **Settings → Variables and Secrets** van hetzelfde Pages-project:
+   `TURNSTILE_SITE_KEY` (gewone variabele; openbare widgetkey);
+   `TURNSTILE_SECRET` (secret; **niet** de sitekey);
+   `RESEND_API_KEY` (secret; Sending access);
+   `COMMENTS_FROM_EMAIL` (gewone variabele, bijv.
+   `Louie <reacties@mail.louiesrecipedrive.com>`). Het afzenderdomein moet
+   in Resend Verified zijn. Turnstile moet `louiesrecipedrive.com` als
+   toegestane hostname hebben.
+3. Genereer lokaal een lange willekeurige beheersleutel met
+   `openssl rand -hex 32`. Voeg de uitvoer **alleen** in Cloudflare toe als
+   secret `COMMENTS_ADMIN_KEY` (niet in een bestand of chat). Bewaar hem in
+   je wachtwoordmanager: zonder deze sleutel kun je niet modereren.
+4. Deploy opnieuw (een push naar de hoofdbranch of **Retry deployment**).
+   De binding en variabelen zijn pas na een nieuwe deployment beschikbaar.
+   Test een reactie op de site: deze blijft verborgen tot je hem goedkeurt.
+   Open `/beheer/reacties`, voer de beheersleutel in, keur de reactie goed
+   en plaats een antwoord. Als de afzender mailmeldingen heeft aangevinkt,
+   verstuurt Resend dan een eenmalige link naar je antwoord. Bij een mislukte
+   mail verschijnt in het beheer de knop om het opnieuw te proberen.
+
+Zet desgewenst via Cloudflare WAF een rate-limit op `/api/comments`.
+De API verifieert Turnstile server-side; zonder geldige token wordt niets
+opgeslagen. E-mailadressen worden na een verzonden melding of afwijzing
+gewist; na zes maanden worden resterende adressen bij het eerstvolgende
+bezoek aan het beheer opgeruimd. Controleer de beheerlijst daarom regelmatig.
+De beheersleutel mag nooit aan bezoekers worden gegeven; het beheer is
+niet gelinkt vanuit de site, maar de URL zelf is niet geheim.
+
 ## Structuur
 
 ```text
@@ -163,6 +205,9 @@ scripts/status.py         statusscript   → npm run status
 scripts/check_recepten.py controle op receptconventies en NL/EN-overeenkomst
 fotos/                    eerder bewaarde originelen/werkversies (alleen lokaal)
 tests/                    pytest-tests → uv run pytest
+tests/comments.test.js     tests voor de reactie-API → node --test tests/comments.test.js
+database/comments.sql      D1-schema voor reacties
+functions/api/             Cloudflare Pages Functions voor reacties en beheer
 src/content/recepten/     de recepten (Markdown, bron van waarheid)
 src/assets/recepten/      receptfoto's (naamgeving: <slug>.jpg, <slug>-2.jpg)
 src/styles/               design tokens + basisstijl (kleuren, fonts, maten)

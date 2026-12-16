@@ -1,0 +1,150 @@
+---
+import Basis from "../../layouts/Basis.astro";
+---
+
+<Basis titel="Reacties beheren" beschrijving="Privébeheer voor reacties.">
+  <meta slot="head" name="robots" content="noindex, nofollow" />
+  <section class="beheer">
+    <h1>Reacties beheren</h1>
+    <p>Voer de beheersleutel in. Deze blijft alleen in dit tabblad en verdwijnt bij herladen.</p>
+    <form id="toegang">
+      <label>Beheersleutel <input id="sleutel" type="password" autocomplete="off" required /></label>
+      <button>Open reacties</button>
+    </form>
+    <p id="melding" role="status" aria-live="polite"></p>
+    <div id="wachtrij"></div>
+  </section>
+</Basis>
+
+<script>
+  const login = document.querySelector<HTMLFormElement>("#toegang")!;
+  const key = document.querySelector<HTMLInputElement>("#sleutel")!;
+  const queue = document.querySelector<HTMLElement>("#wachtrij")!;
+  const message = document.querySelector<HTMLElement>("#melding")!;
+  let token = "";
+
+  interface Comment {
+    id: string;
+    slug: string;
+    name: string;
+    body: string;
+    status: string;
+    reply: string | null;
+    notify: number;
+    notified_at: string | null;
+  }
+
+  async function request(action: string, id: string, reply?: string) {
+    const response = await fetch("/api/admin/comments", {
+      method: "POST",
+      headers: { "Authorization": `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ action, id, reply }),
+    });
+    if (!response.ok) throw new Error("Actie mislukt");
+    return response.json();
+  }
+
+  function render(comments: Comment[]) {
+    queue.replaceChildren();
+    for (const comment of comments) {
+      const article = document.createElement("article");
+      const title = document.createElement("h2");
+      title.textContent = `${comment.name} · ${comment.slug} · ${comment.status}`;
+      const body = document.createElement("p");
+      body.textContent = comment.body;
+      article.append(title, body);
+      if (comment.status === "pending") {
+        for (const [action, label] of [["approve", "Goedkeuren"], ["reject", "Afwijzen"]]) {
+          const button = document.createElement("button");
+          button.textContent = label;
+          button.addEventListener("click", () => void submit(action, comment.id));
+          article.append(button);
+        }
+      } else if (!comment.reply) {
+        const textarea = document.createElement("textarea");
+        textarea.maxLength = 3000;
+        textarea.placeholder = "Jouw openbare antwoord";
+        textarea.setAttribute("aria-label", `Antwoord aan ${comment.name}`);
+        const button = document.createElement("button");
+        button.textContent = "Antwoorden";
+        button.addEventListener("click", () => void submit("reply", comment.id, textarea.value));
+        article.append(textarea, button);
+      } else {
+        const reply = document.createElement("p");
+        reply.textContent = `Jouw antwoord: ${comment.reply}`;
+        article.append(reply);
+        if (comment.notify && !comment.notified_at) {
+          const button = document.createElement("button");
+          button.textContent = "E-mail opnieuw proberen";
+          button.addEventListener("click", () => void submit("notify", comment.id));
+          article.append(button);
+        }
+      }
+      if (comment.status === "approved") {
+        const button = document.createElement("button");
+        button.textContent = "Reactie verwijderen";
+        button.addEventListener("click", () => void submit("delete", comment.id));
+        article.append(button);
+      }
+      queue.append(article);
+    }
+  }
+
+  async function refresh() {
+    const response = await fetch("/api/admin/comments", {
+      headers: { "Authorization": `Bearer ${token}` },
+      cache: "no-store",
+    });
+    if (!response.ok) throw new Error("Toegang geweigerd of dienst niet beschikbaar");
+    const data = await response.json();
+    render(data.comments);
+  }
+
+  async function submit(action: string, id: string, reply?: string) {
+    if (["reject", "delete"].includes(action) &&
+        !confirm("Reactie en eventuele e-mail definitief verwijderen?")) return;
+    if (action === "reply" && !reply?.trim()) {
+      message.textContent = "Schrijf eerst een antwoord.";
+      return;
+    }
+    try {
+      const result = await request(action, id, reply);
+      message.textContent = result.retry
+        ? "Antwoord geplaatst, maar de e-mail is niet verzonden. Probeer het later opnieuw."
+        : "Opgeslagen.";
+      await refresh();
+    } catch {
+      message.textContent = "Actie mislukt. Ververs de lijst en probeer opnieuw.";
+    }
+  }
+
+  login.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    token = key.value;
+    key.value = "";
+    try {
+      await refresh();
+      message.textContent = "Reacties geladen.";
+    } catch {
+      token = "";
+      message.textContent = "Toegang geweigerd of dienst niet beschikbaar.";
+    }
+  });
+</script>
+
+<style>
+  .beheer { max-width: 48rem; }
+  #toegang label { display: grid; gap: var(--ruimte-xs); }
+  input, textarea { font: inherit; width: 100%; padding: var(--ruimte-xs); }
+  textarea { display: block; min-height: 6rem; margin-top: var(--ruimte-m); }
+  button {
+    border: var(--regel-dun);
+    background: var(--papier);
+    font: inherit;
+    cursor: pointer;
+    padding: var(--ruimte-xs) var(--ruimte-m);
+    margin: var(--ruimte-s) var(--ruimte-s) var(--ruimte-s) 0;
+  }
+  #wachtrij article { border-top: var(--regel-dun); padding: var(--ruimte-m) 0; }
+  #wachtrij p { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>

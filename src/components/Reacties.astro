@@ -1,0 +1,232 @@
+---
+import type { Taal } from "../utils/teksten";
+
+interface Props {
+  slug: string;
+  taal: Taal;
+}
+
+const { slug, taal } = Astro.props;
+const en = taal === "en";
+---
+
+<section class="reacties" id="reacties" data-slug={slug} data-taal={taal}>
+  <h2>{en ? "Comments" : "Reacties"}</h2>
+  <p class="reacties-status" role="status" aria-live="polite">
+    {en ? "Loading comments…" : "Reacties laden…"}
+  </p>
+  <noscript>{en ? "Enable JavaScript to view and post comments." : "Schakel JavaScript in om reacties te lezen en te plaatsen."}</noscript>
+  <div class="reacties-lijst"></div>
+  <form class="reacties-form" hidden>
+    <h3>{en ? "Leave a comment" : "Laat een reactie achter"}</h3>
+    <label>
+      {en ? "Name" : "Naam"}
+      <input name="name" autocomplete="name" maxlength="80" required />
+    </label>
+    <label>
+      {en ? "Email (optional, never published)" : "E-mail (optioneel, nooit zichtbaar)"}
+      <input name="email" type="email" autocomplete="email" maxlength="254" />
+    </label>
+    <label class="reacties-keuze">
+      <input name="notify" type="checkbox" />
+      <span>{en ? "Email me when Louie replies" : "Mail me als Louie antwoordt"}</span>
+    </label>
+    <label>
+      {en ? "Comment" : "Reactie"}
+      <textarea name="body" rows="5" minlength="2" maxlength="3000" required></textarea>
+    </label>
+    <div class="reacties-turnstile"></div>
+    <button type="submit">{en ? "Send comment" : "Reactie versturen"}</button>
+    <p class="reacties-feedback" role="status" aria-live="polite"></p>
+    <p class="reacties-privacy">
+      {en ? "Comments are moderated. " : "Reacties worden eerst goedgekeurd. "}
+      <a href={en ? "/en/privacy" : "/privacy"}>
+        {en ? "How we handle your data" : "Hoe we met je gegevens omgaan"}
+      </a>
+    </p>
+  </form>
+</section>
+
+<script>
+  const section = document.querySelector<HTMLElement>(".reacties");
+  if (section) {
+    const en = section.dataset.taal === "en";
+    const slug = section.dataset.slug;
+    const list = section.querySelector<HTMLElement>(".reacties-lijst")!;
+    const status = section.querySelector<HTMLElement>(".reacties-status")!;
+    const form = section.querySelector<HTMLFormElement>(".reacties-form")!;
+    const feedback = section.querySelector<HTMLElement>(".reacties-feedback")!;
+
+    function showComments(comments: Array<{
+      id: string;
+      name: string;
+      body: string;
+      created_at: string;
+      reply: string | null;
+    }>) {
+      list.replaceChildren();
+      for (const comment of comments) {
+        const article = document.createElement("article");
+        article.className = "reactie";
+        article.id = `reactie-${comment.id}`;
+        const author = document.createElement("strong");
+        author.textContent = comment.name;
+        const date = document.createElement("time");
+        date.dateTime = comment.created_at;
+        date.textContent = new Intl.DateTimeFormat(en ? "en" : "nl", { dateStyle: "long" })
+          .format(new Date(comment.created_at));
+        const body = document.createElement("p");
+        body.textContent = comment.body;
+        article.append(author, date, body);
+        if (comment.reply) {
+          const reply = document.createElement("div");
+          reply.className = "reactie-antwoord";
+          const label = document.createElement("strong");
+          label.textContent = en ? "Louie replies" : "Louie antwoordt";
+          const text = document.createElement("p");
+          text.textContent = comment.reply;
+          reply.append(label, text);
+          article.append(reply);
+        }
+        list.append(article);
+      }
+      const anchor = location.hash.slice(1);
+      if (anchor.startsWith("reactie-")) {
+        document.getElementById(anchor)?.scrollIntoView();
+      }
+    }
+
+    async function load() {
+      try {
+        const response = await fetch(`/api/comments?slug=${encodeURIComponent(slug!)}`);
+        if (!response.ok) throw new Error("Unavailable");
+        const data = await response.json();
+        showComments(data.comments);
+        status.textContent = data.comments.length
+          ? ""
+          : en ? "No comments yet. Be the first!" : "Nog geen reacties. Wees de eerste!";
+        if (!data.sitekey) {
+          status.textContent = en
+            ? "Comments are temporarily unavailable."
+            : "Reacties zijn tijdelijk niet beschikbaar.";
+          return;
+        }
+        form.hidden = false;
+        const widget = section.querySelector<HTMLElement>(".reacties-turnstile")!;
+        widget.classList.add("cf-turnstile");
+        widget.dataset.sitekey = data.sitekey;
+        const script = document.createElement("script");
+        script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+        script.async = true;
+        document.head.append(script);
+      } catch {
+        status.textContent = en
+          ? "Comments are temporarily unavailable."
+          : "Reacties zijn tijdelijk niet beschikbaar.";
+      }
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const email = form.elements.namedItem("email") as HTMLInputElement;
+      if (new FormData(form).has("notify") && !email.value.trim()) {
+        feedback.textContent = en
+          ? "Enter an email address to receive a notification."
+          : "Vul een e-mailadres in om een melding te ontvangen.";
+        return;
+      }
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      button.disabled = true;
+      feedback.textContent = en ? "Sending…" : "Versturen…";
+      try {
+        const fields = new FormData(form);
+        const response = await fetch("/api/comments", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            slug,
+            page_path: location.pathname,
+            language: en ? "en" : "nl",
+            name: fields.get("name"),
+            email: fields.get("email"),
+            notify: fields.has("notify"),
+            body: fields.get("body"),
+            token: fields.get("cf-turnstile-response"),
+          }),
+        });
+        if (!response.ok) throw new Error("Submission failed");
+        form.reset();
+        feedback.textContent = en
+          ? "Thank you! Your comment will appear after approval."
+          : "Bedankt! Je reactie verschijnt na goedkeuring.";
+      } catch {
+        feedback.textContent = en
+          ? "Sending failed. Please try again."
+          : "Versturen mislukt. Probeer het opnieuw.";
+      } finally {
+        button.disabled = false;
+        // A Turnstile token can be used only once.
+        (window as typeof window & { turnstile?: { reset: () => void } }).turnstile?.reset();
+      }
+    });
+    void load();
+  }
+</script>
+
+<style>
+  .reacties {
+    border-top: var(--regel-dun);
+    margin-top: var(--ruimte-xl);
+    padding-top: var(--ruimte-l);
+    max-width: 42rem;
+  }
+  .reacties-status:empty { display: none; }
+  :global(.reactie) {
+    border-top: var(--regel-haarlijn);
+    padding: var(--ruimte-m) 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  :global(.reactie time) {
+    color: var(--grijs);
+    font-size: 0.85rem;
+    margin-left: var(--ruimte-s);
+  }
+  :global(.reactie-antwoord) {
+    border-left: 3px solid var(--accent-hover);
+    padding: var(--ruimte-s) var(--ruimte-m);
+    background: var(--vlak);
+  }
+  :global(.reactie p) { margin: var(--ruimte-xs) 0 0; }
+  .reacties-form {
+    border: var(--regel-dun);
+    padding: var(--ruimte-m);
+    margin-top: var(--ruimte-l);
+  }
+  .reacties-form[hidden] { display: none; }
+  .reacties-form label:not(.reacties-keuze) {
+    display: grid;
+    gap: var(--ruimte-xs);
+    margin-bottom: var(--ruimte-m);
+  }
+  input:not([type="checkbox"]), textarea {
+    width: 100%;
+    border: var(--regel-haarlijn);
+    border-radius: 0;
+    font: inherit;
+    padding: var(--ruimte-xs);
+  }
+  .reacties-keuze { display: flex; gap: var(--ruimte-s); margin-bottom: var(--ruimte-m); }
+  .reacties-form button {
+    background: var(--inkt);
+    color: var(--papier);
+    border: 0;
+    font: inherit;
+    padding: var(--ruimte-xs) var(--ruimte-m);
+    cursor: pointer;
+    margin-top: var(--ruimte-m);
+  }
+  .reacties-form button:disabled { opacity: 0.5; }
+  .reacties-privacy { font-size: 0.85rem; color: var(--grijs); margin: var(--ruimte-m) 0 0; }
+  @media print { .reacties { display: none; } }
+</style>
