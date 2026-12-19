@@ -83,6 +83,9 @@ wijzigt of toevoegt, werk dan ook de Engelse vertaling bij en stage
 beide bestanden voor dezelfde commit. De pre-commit-hook blokkeert een
 gewijzigd NL-recept zonder gestagede Engelse tegenhanger. Conceptrecepten
 en `template.md` zijn uitgezonderd.
+Tags blijven in beide bestanden dezelfde sleutel (ook in de URL); op de
+Engelse site worden hun zichtbare namen vertaald via `src/utils/teksten.ts`.
+Voeg daar bij een nieuwe tag ook een Engelse naam toe.
 
 Bij gewijzigde paren controleert hij ook de tags (dezelfde namen,
 volgorde maakt niet uit), het aantal ingrediënten, `personen`, `tijd`, `concept`

@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Basis from "../../../layouts/Basis.astro";
+import { tagNaam } from "../../../utils/teksten";
 
 const recipes = await getCollection("recipes", ({ data }) => !data.concept);
 const teller = new Map<string, number>();
@@ -9,7 +10,7 @@ for (const recipe of recipes) {
     teller.set(tag, (teller.get(tag) ?? 0) + 1);
   }
 }
-const tags = [...teller.keys()].sort();
+const tags = [...teller.keys()].sort((a, b) => tagNaam("en", a).localeCompare(tagNaam("en", b), "en"));
 ---
 
 <Basis
@@ -30,7 +31,7 @@ const tags = [...teller.keys()].sort();
         {tags.map((tag) => (
           <li>
             <a href={`/en/tag/${tag}`}>
-              <span class="tag">#{tag}</span>
+              <span class="tag">#{tagNaam("en", tag)}</span>
               <span class="mono muted">
                 {teller.get(tag)} {teller.get(tag) === 1 ? "recipe" : "recipes"}
               </span>

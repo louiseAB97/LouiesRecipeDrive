@@ -2,7 +2,7 @@
 titel: Profiteroles met whiskeyroom en chocoladesaus
 personen: 6
 prijs: null
-tags: [dessert, chocola]
+tags: [dessert, chocola, zoet]
 tijd: null
 concept: false
 intro: |

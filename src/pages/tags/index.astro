@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Basis from "../../layouts/Basis.astro";
+import { tagNaam } from "../../utils/teksten";
 
 const recepten = await getCollection("recepten", ({ data }) => !data.concept);
 const teller = new Map<string, number>();
@@ -29,7 +30,7 @@ const tags = [...teller.keys()].sort();
         {tags.map((tag) => (
           <li>
             <a href={`/tag/${tag}`}>
-              <span class="tag">#{tag}</span>
+              <span class="tag">#{tagNaam("nl", tag)}</span>
               <span class="mono muted">{teller.get(tag)} recepten</span>
             </a>
           </li>

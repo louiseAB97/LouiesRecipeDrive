@@ -2,7 +2,7 @@
 titel: Profiteroles with whiskey cream and chocolate sauce
 personen: 6
 prijs: null
-tags: [dessert, chocola]
+tags: [dessert, chocola, zoet]
 tijd: null
 concept: false
 intro: |

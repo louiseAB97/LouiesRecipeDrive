@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import Basis from "../../../layouts/Basis.astro";
 import ReceptKaart from "../../../components/ReceptKaart.astro";
 import { fotosPerRecept } from "../../../utils/fotos";
+import { tagNaam } from "../../../utils/teksten";
 
 export async function getStaticPaths() {
   const recipes = await getCollection("recipes", ({ data }) => !data.concept);
@@ -20,6 +21,7 @@ export async function getStaticPaths() {
 
 const { tag } = Astro.params;
 const { recipes, nlTagBestaat } = Astro.props;
+const naam = tagNaam("en", tag);
 
 const perSlug = fotosPerRecept();
 const fotos = new Map(
@@ -32,8 +34,8 @@ const wissel = {
 ---
 
 <Basis
-  titel={`#${tag}`}
-  beschrijving={`Recipes with the tag ${tag}.`}
+  titel={`#${naam}`}
+  beschrijving={`Recipes with the tag ${naam}.`}
   taal="en"
   wissel={wissel}
 >
@@ -42,9 +44,9 @@ const wissel = {
     <span aria-hidden="true"> / </span>
     <a href="/en/tags">tags</a>
     <span aria-hidden="true"> / </span>
-    <span>{tag}</span>
+    <span>{naam}</span>
   </nav>
-  <h1>#{tag}</h1>
+  <h1>#{naam}</h1>
   <p class="muted">{recipes.length} {recipes.length === 1 ? "recipe" : "recipes"}</p>
   <ul class="raster" role="list">
     {

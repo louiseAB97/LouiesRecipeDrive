@@ -34,6 +34,36 @@ export function tagPad(taal: Taal, tag: string): string {
   return taal === "en" ? `/en/tag/${tag}` : `/tag/${tag}`;
 }
 
+/** Tags blijven in beide talen dezelfde URL-sleutel; alleen de zichtbare naam verandert. */
+const engelseTagNamen: Record<string, string> = {
+  aziatisch: "Asian",
+  bbq: "BBQ",
+  chinees: "Chinese",
+  chocola: "Chocolate",
+  dessert: "Dessert",
+  eenpansgerechten: "One-pot",
+  eenpersoons: "For one",
+  gnocchi: "Gnocchi",
+  italiaans: "Italian",
+  japans: "Japanese",
+  kip: "Chicken",
+  koreaans: "Korean",
+  noedels: "Rice noodles",
+  noodles: "Noodles",
+  pasta: "Pasta",
+  peulvruchten: "Legumes",
+  soep: "Soup",
+  tofu: "Tofu",
+  vegan: "Vegan",
+  zoet: "Sweet",
+};
+
+export function tagNaam(taal: Taal, tag: string): string {
+  const naam = taal === "en" ? (engelseTagNamen[tag] ?? tag) : tag;
+  if (naam === "bbq") return "BBQ";
+  return naam.charAt(0).toLocaleUpperCase(taal === "en" ? "en" : "nl") + naam.slice(1);
+}
+
 /** Woord voor "foto" in alt-teksten en aria-labels. */
 export function fotoWoord(taal: Taal): string {
   return taal === "en" ? "photo" : "foto";
