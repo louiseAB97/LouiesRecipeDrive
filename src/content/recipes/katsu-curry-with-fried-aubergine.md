@@ -2,10 +2,10 @@
 titel: Katsu curry with fried aubergine
 personen: 2
 prijs: null
-tags: []
+tags: [japans]
 tijd: null
 concept: false
-intro: null
+intro: "I am generally not a fan of deep-fried vegetables because they are greasy and do not provide much protein, but I make an exception for this aubergine katsu because it is simply delicious. This recipe is a compilation of recipes I found online, and exactly the kind of recipe I am glad I wrote down because I always forget the quantities."
 ingredienten:
   - 1 aubergine, peeled
   - 1 cup flour

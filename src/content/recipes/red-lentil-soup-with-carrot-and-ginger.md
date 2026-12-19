@@ -2,7 +2,7 @@
 titel: Red lentil soup with carrot and ginger
 personen: 3
 prijs: null
-tags: []
+tags: [soep, peulvruchten, vegan]
 tijd: 30
 concept: false
 intro: "This is a dish I make at least 25 times a year. It is simple, cheap, healthy, rich in protein, delicious and always turns out well (even when it burns, haha). I used to love making it in an 18 cm Le Creuset pot when I lived with my former housemates, but that is certainly not essential. I really should get another pot like that soon."
@@ -12,11 +12,11 @@ ingredienten:
   - 1 medium onion, diced
   - 1 thumb-sized piece of ginger, finely chopped
   - 1 can of (whole) tomatoes
-  - Fresh coriander
-  - Lemon or lime
+  - fresh coriander
+  - lemon or lime
   - 1 1/2 stock cubes, chicken or vegetable
-  - Pita breads
-  - Hummus, optional
+  - pita breads
+  - hummus, optional
 toelichting: null
 nl: rode-linzensoep-met-wortel-en-gember
 ---

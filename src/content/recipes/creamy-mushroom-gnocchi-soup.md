@@ -2,7 +2,7 @@
 titel: Creamy mushroom gnocchi soup
 personen: 2
 prijs: null
-tags: [eenpansgerechten]
+tags: [eenpansgerechten, gnocchi]
 tijd: 20
 concept: false
 intro: "When I first saw a recipe with both gnocchi and beans, I thought it sounded awful. But I often get curious enough to try things like that anyway. Unfortunately I no longer remember who posted the original, similar recipe, or exactly what went into it. This is my own take, and I love making it as a cosy winter dinner for myself or a date. It is creamy, a little winey and full of umami from the mushrooms, onion and Parmesan. The white beans add some fibre, but you can leave them out ;)"

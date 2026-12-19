@@ -2,7 +2,7 @@
 titel: Sushi handroll party
 personen: 6
 prijs: null
-tags: []
+tags: [japans]
 tijd: 90
 concept: false
 intro: "Dit leuke idee kwam ik tegen via de Instagram van Cheffinwithzach, dus dit recept is grotendeels van hem overgenomen. Wat ik leuk vind aan een handrollfeestje: 1) het is gezellig, 2) de nori blijft super krokant, wat een heel voordeel is ten opzichte van een stapel maki's die je van tevoren maakt 3) je eet iets langzamer (niet minder). De toppings in dit recept zijn ook geïnspireerd op Cheffinwithzach, ik heb ze niet aangepast omdat ik zijn recept heel lekker vond. Ik heb er wel nog wat andere ingrediënten van de toko bij op tafel gezet, zoals torpedoshrimps, edamame en wakamesalade."

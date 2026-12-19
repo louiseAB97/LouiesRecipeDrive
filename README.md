@@ -75,6 +75,24 @@ Cloudflare D1 en Pages Functions; de receptpagina's blijven statisch.
 
 ## Werkwijze
 
+### Nederlandse en Engelse recepten bijhouden
+
+Engelse recepten staan in `src/content/recipes/` en verwijzen met `nl:`
+naar de Nederlandse slug. Als je een **gepubliceerd** Nederlands recept
+wijzigt of toevoegt, werk dan ook de Engelse vertaling bij en stage
+beide bestanden voor dezelfde commit. De pre-commit-hook blokkeert een
+gewijzigd NL-recept zonder gestagede Engelse tegenhanger. Conceptrecepten
+en `template.md` zijn uitgezonderd.
+
+Bij gewijzigde paren controleert hij ook de tags (dezelfde namen,
+volgorde maakt niet uit), het aantal ingrediënten, `personen`, `tijd`, `concept`
+en of `intro`, `toelichting` en `prijs` in beide talen ingevuld zijn.
+Oudere verschillen in tags of ingrediëntenaantal van verder ongewijzigde
+recepten blijven voorlopig waarschuwingen. De hook kan **niet** bepalen of de Engelse tekst
+inhoudelijk correct vertaald is: controleer ingrediënten en bereiding
+zelf. `uv run scripts/check_recepten.py` toont alle huidige
+verschillen; de eis om beide bestanden te stagen geldt bij een commit.
+
 ### Recept aanpassen of toevoegen
 
 Elk recept is één bestand: `src/content/recepten/<slug>.md`. De bestandsnaam

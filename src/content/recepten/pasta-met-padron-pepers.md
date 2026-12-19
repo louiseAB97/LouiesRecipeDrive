@@ -2,7 +2,7 @@
 titel: Pasta met padronpepers
 personen: 4
 prijs: null
-tags: []
+tags: [italiaans, pasta]
 tijd: 90
 concept: false
 intro: "Deze pasta is geinspireerd door een bekend italiaans bijgerecht dat frigitelli heet. Hier gebruik ik padronpepers in plaats van frigitelli pepers want gelukkig wordt nog niet elke soort groente op de wereld geexporteerd zodat sommige dingen ook nog speciaal blijven aan reizen. Het bijgerecht fungeert hier als pasta saus en iedereen vindt dit altijd erg lekker!"

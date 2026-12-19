@@ -2,7 +2,7 @@
 titel: Gnocchi with gorgonzola and radicchio (and pear)
 personen: 2
 prijs: null
-tags: []
+tags: [gnocchi]
 tijd: null
 concept: true
 intro: null

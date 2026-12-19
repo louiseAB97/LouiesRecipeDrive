@@ -2,7 +2,7 @@
 titel: Romige paddenstoelen gnocchi soep
 personen: 2
 prijs: null
-tags: [eenpansgerechten]
+tags: [eenpansgerechten, gnocchi]
 tijd: 20
 concept: false
 intro: "Toen ik voor het eerst een recept zag met gnocchi en bonen erin dacht ik bah. Toch heb dan vaak bij dit soort dingen toch een soort nieuwschierigheid scepsis om het uit te proberen. Ik weet helaas niet meer wie de originele poster van een gelijksoortig recept was, noch wat de exacte ingredienten waren. Ik heb hier in ieder geval mijn eigen take opgeschreven en ik vind dit zelf een bijzonder chille wintermaaltijd om voor mezelf of een date te maken. Romig, wijn-achtig, lekker umami door champignon, ui en parmezaanse kaas. En de witte bonen geven het een beetje vezels, je kunt ze ook weglaten ;) "

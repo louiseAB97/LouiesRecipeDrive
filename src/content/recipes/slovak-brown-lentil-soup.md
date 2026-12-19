@@ -2,7 +2,7 @@
 titel: Slovak brown lentil soup
 personen: 5
 prijs: null
-tags: []
+tags: [soep, peulvruchten]
 tijd: null
 concept: false
 intro: "This is one of the many delicious soups my mother, aka the soup queen, makes. In Slovakia it is common to thicken soups with a mixture of flour and sour cream. You can make variations with all kinds of vegetables and legumes, and a thicker version of this dish is often served with meat or a fried egg and potatoes. We like it best as a soup."

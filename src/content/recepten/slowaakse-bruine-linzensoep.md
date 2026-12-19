@@ -2,7 +2,7 @@
 titel: Slowaakse Bruine Linzensoep
 personen: 5
 prijs: null
-tags: []
+tags: [soep, peulvruchten]
 tijd: null
 concept: false
 intro: "Dit is een van de vele lekkere soepen die mijn moeder aka de soup queen maakt. In slowakije is het normaal om soepen te binden met een mengsel van bloem en zure room, je kan varieren met allerlei (peul)groenten en deze soep wordt vaak ook  geserveerd in een nog dikkere vorm met vlees of gebakken ei en aardappelen. Wij eten hem het liefst als soep" 

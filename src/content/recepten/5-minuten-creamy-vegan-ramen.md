@@ -2,7 +2,7 @@
 titel: 5 minuten Creamy Vegan Ramen
 personen: 1
 prijs: null
-tags: [vegan]
+tags: [vegan, soep, noodles]
 tijd: 5
 concept: false
 intro: "Dit gerecht bedacht ik op een ongeïnspireerde avond met liefdesverdriet. Ik wilde iets snels, lichts en voedzaams maken waar niet te veel stappen of pannen bij kwamen kijken, maar dat toch een soort trek zou stillen. Ik koos ingrediënten die ik al in mijn koelkast had, zoals spinazie en champignons. Tijdhacks zoals voorgekookte noedels en de tofu in de soep garen maakten dit gerecht mogelijk in slechts 5 minuten. Naar mijn mening smaakt deze op ramen geïnspireerde kom beter dan bij de meeste ramenzaken in de stad, en hij is toevallig ook nog vegan. Dit gerecht wordt misschien wel je nieuwe favoriete single girl dinner!"

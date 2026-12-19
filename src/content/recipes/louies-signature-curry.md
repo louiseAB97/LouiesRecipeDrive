@@ -2,8 +2,8 @@
 titel: Louie's signature curry
 personen: 4
 prijs: null
-tags: []
-tijd: 40
+tags: [aziatisch, tofu, vegan]
+tijd: 30
 concept: false
 intro: "I dont even remember when I started making this curry. Its a pretty straight forward thai curry that uses authentic thai ingredients from the asian supermarket to make it taste like homemade takeaway. I feel like my version tastes a little more healthy as I dont fry all of the veggies. Anyways, if you want to serve a crowd that doesnt mind coriander or spicy, consider this option. Also great for mealprepping! For a quicker version, swap the aubergine and chickpeas for broccolli and paprika. " 
 ingredienten:

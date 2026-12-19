@@ -2,10 +2,10 @@
 titel: Steamed chicken thighs with Chinese mushrooms
 personen: 2
 prijs: null
-tags: [eenpersoonsgerecht, kip, chinees]
+tags: [eenpersoons, kip, chinees]
 tijd: 25
 concept: false
-intro: "This is an incredibly easy dish that tastes like delicious Chinese takeaway. After seeing a few versions on Instagram, I went straight out to buy some wood ear mushrooms. The ingredient list may look short, but sometimes you do not need much for a perfectly balanced flavour. As everything steams, the juices from the chicken mingle with the mushrooms and soy sauce. Trust me, that liquid is wonderful with rice. You can reheat any leftovers thoroughly in the microwave the next day and have them with a raw egg on top."
+intro: "This is an incredibly easy dish that tastes like delicious Chinese takeaway. After seeing a few versions on Instagram, I went straight out to buy some wood ear mushrooms. The ingredient list may look short, but sometimes you do not need much for a perfectly balanced flavour. As everything steams, the juices from the chicken mingle with the mushrooms and soy sauce. Trust me, this liquid is so good with rice. You can reheat any leftovers with a raw egg on top in the microwave to make it into a slightly different meal."
 ingredienten:
   - 300-400 g chicken thighs, cut into strips
   - 1 handful dried wood ear mushrooms, soaked *

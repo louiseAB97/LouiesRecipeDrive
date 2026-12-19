@@ -2,7 +2,7 @@
 titel: Zucchini lemon orzo with dill chicken meatballs
 personen: 2
 prijs: null
-tags: []
+tags: [kip]
 tijd: 35
 concept: false
 intro: "This is one of my own creations. It has everything I love: lemon, chicken, the volume of zucchini, and delicious herbs like basil and dill. Perfect for a sunny weeknight dinner on the balcony, or as part of a table full of different dishes. Think parmigiana alle melanzane and other vegetable dishes."

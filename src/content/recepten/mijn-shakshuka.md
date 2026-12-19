@@ -14,7 +14,7 @@ ingredienten:
   - 1 blik tomaten
   - 1 el tomatenpuree (optioneel)
   - 2 el extra vierge olijfolie
-  - 1/2 tl harissapasta
+  - 1 tl harissapasta
   - 1 tl rozenwater (optioneel)
   - 1 tl komijn
   - 1/2 tl gerookt paprikapoeder

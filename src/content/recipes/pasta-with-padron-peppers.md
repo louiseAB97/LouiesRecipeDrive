@@ -2,7 +2,7 @@
 titel: Pasta with padron peppers
 personen: 4
 prijs: null
-tags: []
+tags: [italiaans, pasta]
 tijd: 90
 concept: false
 intro: "This pasta is inspired by a well-known Italian side dish made with frigitelli peppers. I use padron peppers instead, because luckily not every vegetable in the world is exported: some things still get to feel special when you travel. Here the side dish becomes a pasta sauce, and everyone always loves it!"

@@ -14,7 +14,7 @@ ingredienten:
   - 1 can tomatoes
   - 1 tbsp tomato paste (optional)
   - 2 tbsp extra virgin olive oil 
-  - 1/2 tsp harissa paste
+  - 1 tsp harissa paste
   - 1 tsp rose water (optional) 
   - 1 tsp cumin
   - 1/2 tsp smoked paprika
@@ -33,7 +33,7 @@ Peel and slice the onions lengthwise and then lenthwise into strips of 2-3 mm. L
 
 In a frying pan (to which you have a fitting lid!) add oil, onions and peppers, fry on high heat for about 1 minute or until still slightly firm but some dark spots appear.
 
-Lower the heat to medium, add spices, salt and pepper, and tomatopaste, if using, and cook untill fragrant.  Add the can of tomatoes. Crush with the back of a kitchen spoon. Add harissa and rose water.
+Lower the heat to medium, add spices, salt and pepper, and tomatopaste, if using, and cook untill fragrant.  Add the can of tomatoes. Crush with the back of a wooden spoon. Add harissa and rose water.
 
 Simmer with the lid on for 5-10 minutes. In the meanwhile carefully break the eggs into a bowl and add the pitas to the oven.
 

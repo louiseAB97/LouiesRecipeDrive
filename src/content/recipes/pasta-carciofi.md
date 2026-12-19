@@ -2,7 +2,7 @@
 titel: Pasta Carciofi
 personen: 4
 prijs: null
-tags: []
+tags: [italiaans, pasta]
 tijd: 40
 concept: false
 intro: "This is a family classic my Italian stepfather taught us. It's a sort of elevated pasta aglio e olio that's heavenly for artichoke lovers. Finding the right kind of artichoke takes a little searching: you need the small variety, and there isn't much left of them after cleaning. Here's the original recipe, along with a quicker option using jarred artichoke hearts."

@@ -2,7 +2,7 @@
 titel: Gestoomde Kippendijen met Chinese Paddenstoelen
 personen: 2
 prijs: null
-tags: [eenpersoonsgerecht, kip, chinees]
+tags: [eenpersoons, kip, chinees]
 tijd: 25
 concept: false
 intro: "Dit is een super makkelijk gerecht dat mega lekker smaakt naar Chinees afhaal eten. Ik zag meerdere varianten op instagram voorbij komen en heb toen gelijk woodear mushrooms in huis gehaald. De ingredientenlijst lijkt kort maar soms heb je niet veel nodig om een perfect gebalanceerde smaak te krijgen. Door het stomen mengt het sap uit de kip heel lekker met het sap van de paddenstoelen en de sojasaus. Geloof me dat vocht is echt heerlijk met de rijst. Je kunt eventuele restjes de volgende dag opeten met een rauw eitje erover heen en opgewarmd in de magnetron"

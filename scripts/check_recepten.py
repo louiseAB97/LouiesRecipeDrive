@@ -7,17 +7,20 @@ Controleert per recept:
 - de frontmatter is geldige YAML met de verplichte velden;
 - er staan geen decimalen in het bestand (conventie: breuken zoals ``1/2``);
 - elk Engels recept in ``src/content/recipes/`` verwijst via ``nl:`` naar een
-  bestaand Nederlands recept in ``src/content/recepten/`` en komt daarmee
-  overeen (``personen`` en ``tijd`` gelijk als beide ingevuld zijn).
+  bestaand Nederlands recept in ``src/content/recepten/``;
+- bij een commit met een gewijzigd NL-recept wordt ook de Engelse tegenhanger
+  gewijzigd; van gewijzigde paren komen controleerbare velden overeen.
 
-Ontbrekende Engelse tegenhangers en verschillen in ingrediënten/tags zijn
-waarschuwingen en blokkeren de commit niet.
+De betekenis van een vertaling kan niet automatisch worden beoordeeld.
+Historische verschillen en ontbrekende vertalingen bij ongewijzigde NL-recepten
+blijven waarschuwingen.
 """
 
 from __future__ import annotations
 
 import logging
 import re
+import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -38,6 +41,37 @@ NIET_SLUG = re.compile(r"[^a-z0-9]+")
 def slug_van(pad: Path) -> str:
     """Bepaal de URL-slug zoals Astro die uit de bestandsnaam maakt."""
     return NIET_SLUG.sub("-", pad.stem.lower()).strip("-")
+
+
+def staged_recepten() -> tuple[set[str], set[str]]:
+    """Geef de slugs van NL- en EN-recepten die in de Git-index gewijzigd zijn."""
+    resultaat = subprocess.run(
+        [
+            "git",
+            "diff",
+            "--cached",
+            "--name-only",
+            "-z",
+            "--diff-filter=ACMR",
+            "--",
+            "src/content/recepten",
+            "src/content/recipes",
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        check=True,
+    )
+    paden = (Path(p.decode("utf-8")) for p in resultaat.stdout.split(b"\0") if p)
+    nl: set[str] = set()
+    en: set[str] = set()
+    for pad in paden:
+        if pad.suffix != ".md":
+            continue
+        if pad.parent == Path("src/content/recepten"):
+            nl.add(slug_van(pad))
+        elif pad.parent == Path("src/content/recipes"):
+            en.add(slug_van(pad))
+    return nl, en
 
 
 logger = logging.getLogger("check_recepten")
@@ -81,15 +115,25 @@ def lees_recepten(map_pad: Path) -> tuple[dict[str, ReceptInfo], list[str]]:
 class ReceptenChecker:
     """Voert alle conventie- en overeenkomstchecks uit op twee receptenmappen."""
 
-    def __init__(self, nl: dict[str, ReceptInfo], en: dict[str, ReceptInfo]) -> None:
+    def __init__(
+        self,
+        nl: dict[str, ReceptInfo],
+        en: dict[str, ReceptInfo],
+        staged_nl: set[str] | None = None,
+        staged_en: set[str] | None = None,
+    ) -> None:
         """Sla de receptenverzamelingen per taal op.
 
         Args:
             nl: Nederlandse recepten per slug.
             en: Engelse recepten per slug.
+            staged_nl: Gewijzigde Nederlandse recepten in deze commit.
+            staged_en: Gewijzigde Engelse recepten in deze commit.
         """
         self.nl = nl
         self.en = en
+        self.staged_nl = staged_nl or set()
+        self.staged_en = staged_en or set()
         self.fouten: list[str] = []
         self.waarschuwingen: list[str] = []
 
@@ -101,6 +145,7 @@ class ReceptenChecker:
         for recept in self.en.values():
             self._check_engels_paar(recept)
         self._check_nederlands_zonder_paar()
+        self._check_gewijzigde_nederlandse_recepten()
 
     def _check_velden(self, recept: ReceptInfo) -> None:
         """Controleer dat de verplichte frontmatter-velden aanwezig zijn.
@@ -142,20 +187,56 @@ class ReceptenChecker:
                 f"{recept.pad.name}: 'nl: {nl_slug}' verwijst naar een bestand dat niet bestaat"
             )
             return
+        streng = nl_slug in self.staged_nl or recept.slug in self.staged_en
         for veld in ("personen", "tijd"):
             eigen, ander = recept.data.get(veld), tegenhanger.data.get(veld)
-            if eigen is not None and ander is not None and eigen != ander:
+            if eigen != ander and (streng or (eigen is not None and ander is not None)):
                 self.fouten.append(
                     f"{recept.pad.name}: '{veld}' ({eigen}) verschilt van NL-tegenhanger ({ander})"
                 )
+        if streng and recept.data.get("concept", False) != tegenhanger.data.get("concept", False):
+            self.fouten.append(f"{recept.pad.name}: 'concept' verschilt van NL-tegenhanger")
         if len(recept.data.get("ingredienten", [])) != len(
             tegenhanger.data.get("ingredienten", [])
         ):
-            self.waarschuwingen.append(
-                f"{recept.pad.name}: aantal ingrediënten verschilt van NL-tegenhanger"
+            meldingen = self.fouten if streng else self.waarschuwingen
+            meldingen.append(f"{recept.pad.name}: aantal ingrediënten verschilt van NL-tegenhanger")
+        nl_tags = set(tegenhanger.data.get("tags", []))
+        en_tags = set(recept.data.get("tags", []))
+        if nl_tags != en_tags:
+            meldingen = self.fouten if streng else self.waarschuwingen
+            ontbrekend = sorted(nl_tags - en_tags)
+            extra = sorted(en_tags - nl_tags)
+            meldingen.append(
+                f"{recept.pad.name}: tags verschillen van NL-tegenhanger "
+                f"(ontbreken in EN: {ontbrekend}, extra in EN: {extra})"
             )
-        if sorted(recept.data.get("tags", [])) != sorted(tegenhanger.data.get("tags", [])):
-            self.waarschuwingen.append(f"{recept.pad.name}: tags verschillen van NL-tegenhanger")
+        if streng:
+            for veld in ("intro", "toelichting", "prijs"):
+                if bool(recept.data.get(veld)) != bool(tegenhanger.data.get(veld)):
+                    self.fouten.append(
+                        f"{recept.pad.name}: '{veld}' moet in beide talen ingevuld of leeg zijn"
+                    )
+
+    def _check_gewijzigde_nederlandse_recepten(self) -> None:
+        """Blokkeer commits die een gepubliceerd NL-recept wijzigen zonder EN-bestand."""
+        en_per_nl = {recept.data.get("nl"): recept for recept in self.en.values()}
+        for slug in sorted(self.staged_nl):
+            recept = self.nl.get(slug)
+            if recept is None or slug == "template" or recept.data.get("concept"):
+                continue
+            vertaling = en_per_nl.get(slug)
+            if vertaling is None:
+                self.fouten.append(
+                    f"{recept.pad.name}: gepubliceerd NL-recept gewijzigd zonder "
+                    "Engelse tegenhanger"
+                )
+            elif vertaling.slug not in self.staged_en:
+                self.fouten.append(
+                    f"{recept.pad.name}: wijzig en stage ook "
+                    f"src/content/recipes/{vertaling.pad.name} "
+                    "zodat de vertaling bijgewerkt wordt"
+                )
 
     def _check_nederlands_zonder_paar(self) -> None:
         """Waarschuw voor Nederlandse recepten zonder Engelse tegenhanger."""
@@ -178,7 +259,8 @@ def main() -> int:
     nl_recepten, nl_fouten = lees_recepten(MAPPEN["nl"])
     en_recepten, en_fouten = lees_recepten(MAPPEN["en"])
 
-    checker = ReceptenChecker(nl_recepten, en_recepten)
+    staged_nl, staged_en = staged_recepten()
+    checker = ReceptenChecker(nl_recepten, en_recepten, staged_nl, staged_en)
     checker.controleer()
 
     for waarschuwing in checker.waarschuwingen:

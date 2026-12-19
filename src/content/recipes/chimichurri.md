@@ -2,7 +2,7 @@
 titel: Chimichurri
 personen: null
 prijs: null
-tags: []
+tags: [bbq]
 tijd: null
 concept: false
 intro: "Chimmichurri. What can I say. I will say what I always say: MOTHER OF SAUCES. Classically served over bbq grilled steak, chimmichurri tastes great with everything. Trust me, I've combined leftover chimmi with everything ranging from mayonnaise (pro-tip!) to shrimp and bulgur, humous, sweet potatoes and even salad dressings. Make yourself an obnoxious batch and dont be scared of the amount of oil. Chimmichurri oil is holy :)" 

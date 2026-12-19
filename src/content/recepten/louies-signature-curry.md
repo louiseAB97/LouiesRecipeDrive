@@ -2,8 +2,8 @@
 titel: Louie's signature curry
 personen: 4
 prijs: null
-tags: []
-tijd: 40
+tags: [aziatisch, tofu, vegan]
+tijd: 30
 concept: false
 intro: "Ik weet niet eens meer wanneer ik deze curry voor het eerst maakte. Het is een vrij rechttoe-rechtaan Thaise curry met authentieke Thaise ingrediënten van de toko, zodat het smaakt als zelfgemaakte afhaal. Ik heb het idee dat mijn versie iets gezonder smaakt, omdat ik niet alle groenten bak. Hoe dan ook: wil je een groep mensen te eten geven die geen moeite hebben met koriander of pittig, overweeg dan deze. Ook top om te mealpreppen! Voor een snellere versie vervang je de aubergine en kikkererwten door broccoli en paprika."
 ingredienten:

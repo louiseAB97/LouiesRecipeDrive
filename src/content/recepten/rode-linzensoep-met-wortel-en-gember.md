@@ -2,7 +2,7 @@
 titel: Rode linzensoep met wortel en gember
 personen: 3
 prijs: null
-tags: []
+tags: [soep, peulvruchten, vegan]
 tijd: 30
 concept: false
 intro: "Dit is het gerecht dat ik zeker 25x per jaar maak. Het is simpel, goedkoop, gezond, eiwitrijk, lekker en lukt altijd (zelfs als het verbrandt haha). Ik vond het in mijn vorige huishouden altijd heel leuk om deze in de 18cm creuset te maken maar dat is natuurlijk geen vereiste. Ik moet alleen wel weer snel zo een pan aanschaffen"

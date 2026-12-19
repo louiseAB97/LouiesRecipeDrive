@@ -2,7 +2,7 @@
 titel: Bibimbap
 personen: 4
 prijs: null
-tags: []
+tags: [koreaans]
 tijd: 90
 concept: false
 intro: "Dit is een van de recepten waar vaak om gevraagd is. Mannen zijn verliefd op me geworden door dit gerecht, en mijn oude huisgenoten smeken me nog steeds om het te maken als we elkaar weer zien. Helaas is het wel redelijk veel werk, en best lastig om alles warm te houden tijdens het serveren. Toch hoop ik dat het de moeite waard is. Authentieke bibimbap-stenen potten zouden het zeker makkelijker maken. Wil je indruk maken op vrienden? Probeer het eens! Sommige stappen kun je van tevoren voorbereiden."

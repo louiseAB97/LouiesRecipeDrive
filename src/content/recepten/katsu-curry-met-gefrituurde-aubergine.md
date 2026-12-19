@@ -2,25 +2,25 @@
 titel: Katsu curry met gefrituurde aubergine
 personen: 2
 prijs: null
-tags: []
+tags: [japans]
 tijd: null
 concept: false
-intro: null
+intro: "Ik ben over het algemeen niet zo een fan van gefrituurde groenten omdat het vet en eiwitloos is maar voor deze aubergine katsu maak ik een uitzondering omdat het gewoon heel erg lekker is. Het recept is een compilatie van recepten online en precies zo een recept waarvan ik blij ben dat ik het opgeschreven heb omdat ik de hoeveelheden altijd vergeet" 
 ingredienten:
   - 1 aubergine, geschild
   - 1 kopje bloem
   - havermelk, of water
-  - pankopaneermeel
-  - 2 grote wortels
-  - 1 grote witte ui
-  - 2 grote tenen knoflook
+  - panko paneermeel
+  - 4 wortels of 2 winterpenen, in halve plakjes
+  - 1 grote witte ui, grof gehakt
+  - 2 grote tenen knoflook, gehakt
   - 2 eetlepels milde kerriepoeder *
   - 200-250 ml kokosmelk
   - bosui
   - 150 g rijst
   - (zwart) sesamzaad
   - zonnebloemolie, om te frituren
-  - 1 komkommer
+  - 1 komkommer, gepeld en in schuine plakken
   - handje radijsjes, optioneel
   - rijstazijn
   - 2-3 tl poedersuiker

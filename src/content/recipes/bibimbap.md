@@ -2,7 +2,7 @@
 titel: Bibimbap
 personen: 4
 prijs: null
-tags: []
+tags: [koreaans]
 tijd: 90
 concept: false
 intro: "This is one of those recipes that contributed to setting up this blog. Men have fallen in love with me over this dish, and my past flatmates still beg me to make this whenever we reunite.  Unfortunatelyt it is a lot of work, and pretty difficult to keep everything hot at plating time, but I hope its worth the effort. Authentic bibimbap clay pots would certainly make this easier. Nevertheless, if you want to impress some friends, give it a try! Some steps can be made ahead." 
@@ -64,4 +64,3 @@ Eggs
 While the rice cooks, add a layer of sunflower oil with a splash of sesame oil to a frying pan and the fry the eggs softly, the yolk should still be a little runny. Add salt and pepper
 
 Finally assemble the bowls; Start with rice, add all toppings and a fried egg. Over exaggerate the amount of bibimbap sauce (if you like spicy) and finally sprinkle over some sesame seeds. 
-

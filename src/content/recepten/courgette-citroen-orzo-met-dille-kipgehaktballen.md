@@ -2,7 +2,7 @@
 titel: Courgette citroen orzo met dille kipgehaktballen
 personen: 2 
 prijs: null
-tags: []
+tags: [kip]
 tijd: 35
 concept: false
 intro: "Dit is een van mijn zelfbedachte gerechten. Het heeft alles wat ik chill vind: Citroen, kip, volume van de courgette en lekkere kruiden basilicum en dille. Perfect voor een doordeweekse balkon maaltijd in de zon. Of als onderdeel van een tafel met allemaal verschillende gerechten. Denk bijvoorbeeld aan een parmigiana alle melanzane en/of andere groenten gerechten."
